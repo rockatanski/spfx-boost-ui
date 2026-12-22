@@ -15,7 +15,7 @@ export const useCodeInput = (props: CodeInputProps, ref: React.Ref<HTMLDivElemen
         defaultValue,
         onChange,
         language: controlledLanguage,
-        defaultLanguage = 'json',
+        defaultLanguage,
         onLanguageChange,
         height = '200px',
         disabled,
