@@ -2,7 +2,7 @@
 
 Renders SharePoint column and view formatting JSON (the same JSON you paste into "Format this column") in any React app, including the full SharePoint class set (`sp-field-*`, `sp-css-*`).
 
-[Try it in Storybook](https://rockatanski.github.io/spfx-boost-ui/?path=/story/formatting-spformatter--status-pill)
+[Try it in Storybook](https://rockatanski.github.io/spfx-boost-ui/?path=/story/formatting-spformatter--quick-start)
 
 `SpFormatter` renders the official SharePoint [formatting syntax](https://learn.microsoft.com/en-us/sharepoint/dev/declarative-customization/formatting-syntax-reference) (the JSON from "Format this column" and "Format current view") in your own SPFx web parts, Teams apps and React apps. Your users can reuse the formatting they already know from SharePoint lists, and you can show list data with it outside the list view: in dashboards, forms, cards or your own tables.
 
@@ -22,7 +22,7 @@ const statusFormatter = {
   elmType: 'div',
   attributes: { class: "=if(@currentField == 'Done', 'sp-field-severity--good', 'sp-field-severity--warning')" },
   children: [
-    { elmType: 'span', attributes: { iconName: "=if(@currentField == 'Done', 'CheckMark', 'Error')" } },
+    { elmType: 'span', style: { padding: '0 4px' }, attributes: { iconName: "=if(@currentField == 'Done', 'CheckMark', 'Error')" } },
     { elmType: 'span', txtContent: '@currentField' },
   ],
 };
@@ -36,6 +36,10 @@ export const MyList = ({ items }) => (
   </SpFormatterProvider>
 );
 ```
+
+With three items (`Done`, `In progress` and `Planned`) this renders:
+
+![SpFormatter: Quick start](../../images/formatting/spformatter/quick-start.png)
 
 ## The building blocks
 

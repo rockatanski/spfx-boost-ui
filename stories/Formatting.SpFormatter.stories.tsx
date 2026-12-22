@@ -72,6 +72,20 @@ const Column: React.FC<{ cf: any; field: string }> = ({ cf, field }) => (
   <Variants vertical items={rows.map((row, i) => ({ label: row.Title, node: <SpFormatterRenderField fieldCf={cf} row={row} rowIndex={i} currentFieldName={field} /> }))} />
 );
 
+/** Same formatting as the code in "Quick start" of the guide (scripts/docs-guides/spformatter.md) */
+const quickStart = {
+  elmType: 'div',
+  attributes: { class: "=if(@currentField == 'Done', 'sp-field-severity--good', 'sp-field-severity--warning')" },
+  children: [
+    { elmType: 'span', style: { padding: '0 4px' }, attributes: { iconName: "=if(@currentField == 'Done', 'CheckMark', 'Error')" } },
+    { elmType: 'span', txtContent: '@currentField' },
+  ],
+};
+export const QuickStart: Story = {
+  name: 'Quick start',
+  parameters: code(fieldCode(quickStart, 'Status')),
+  render: () => <div style={{ width: 240 }}>{rows.map((row, i) => <SpFormatterRenderField key={row.ID} fieldCf={quickStart as any} row={row} rowIndex={i} currentFieldName="Status" />)}</div>,
+};
 export const StatusPill: Story = { name: 'Choice as pill with icon', parameters: code(fieldCode(statusPill, 'Status')), render: () => <Column cf={statusPill} field="Status" /> };
 export const DataBar: Story = { name: 'Number as data bar', parameters: code(fieldCode(dataBar, 'Progress')), render: () => <Column cf={dataBar} field="Progress" /> };
 export const DueDate: Story = { name: 'Date with overdue highlight', parameters: code(fieldCode(dueDate, 'DueDate')), render: () => <Column cf={dueDate} field="DueDate" /> };

@@ -291,6 +291,8 @@ const writeLlms = (catalog) => {
 
       // parameters.docs.source.code: example code written by hand (also shown by Storybook's "Show code")
       const code = meta.code || await tidy(meta.hasRender ? renderSource(meta.source) : argsToJsx(componentName || name, meta.args), componentName || meta.componentName, meta.controlled);
+      // the guide already shows this example
+      if (guide(name).includes(`/${slug(group)}/${slug(name)}/${img})`)) { process.stdout.write('.'); continue; }
       sections.push([
         `### ${meta.name}`,
         '',
