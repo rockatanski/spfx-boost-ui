@@ -1,0 +1,21 @@
+.customField {
+  min-height: inherit;
+  margin: -2px 0;
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sp-formfield-customFormatter {
+  display: flex;
+  align-items: center;
+  min-height: inherit;
+}
+.sp-field-customFormatter {
+  display: flex;
+  align-items: center;
+  min-height: inherit;
+}
+
+
+/* truncate ("...") of formatters in table cells: Griffel styles of StfSpFormatterField */

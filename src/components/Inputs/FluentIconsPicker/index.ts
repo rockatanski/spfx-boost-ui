@@ -1,0 +1,5 @@
+export * from './components/FluentIconsPicker/FluentIconsPicker'
+export * from './components/FluentIconsPicker/FluentIconsPicker.types'
+export * from './components/FluentIconsPicker/useFluentIconsPicker'
+export * from './components/FluentIconsPicker/useFluentIconsPickerStyles.styles'
+export { FluentIconNames } from './utils/FluentIconNames'

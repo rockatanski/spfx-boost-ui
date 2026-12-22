@@ -1,0 +1,92 @@
+# spfx-boost-ui
+
+> Fluent UI v9 React components for SharePoint and Microsoft 365 (SPFx): SharePoint people, lookup, taxonomy, site, team and file pickers, list/column/view selects, SharePoint column formatting renderer, date/time, color and rich text inputs. React 17+, Fluent UI v9, PnPjs v4.
+
+Rules for using the components:
+- Fluent UI v9 needs a `FluentProvider` around the app. `SpFluentProvider` is an optional replacement made for SharePoint pages (unique ids per web part, popups, transparent background).
+- `SpContextProvider context={this.context}` is optional but recommended: SharePoint components read the context, web, user and time zone from it. Without it, pass `context` and `web` as props to each SharePoint component.
+- SharePoint components that take `context` expect the SPFx `WebPartContext` (or command set / form customizer context).
+- The API follows Fluent UI v9. Values: `value` (controlled) / `defaultValue` (uncontrolled) + `onChange(ev, { value })`. Popups: `open` / `defaultOpen` + `onOpenChange(ev, { open })`.
+- Pickers and selects (like Fluent Combobox / TagPicker): `selectedOptions` / `defaultSelectedOptions` + `onOptionSelect(ev, { optionValue, selectedOptions })`. The options are objects (`SpUserType[]`, `{ lookupId, lookupValue }[]`, ...) and always arrays, also in single select mode.
+- Every component has slots (`root`, ...) that accept props or `className`, and exports `xClassNames`, `useX` (state hook) and `useXStyles` for custom renders, like Fluent UI v9.
+- All size/appearance props follow Fluent UI v9 (`small | medium | large`, `outline | underline | filled-darker | filled-lighter`).
+
+## Setup
+
+- [Getting started](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/setup/getting-started.md): Install the package, register the texts, wrap your app, Graph permissions
+- [CustomPropertyPane](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/setup/custompropertypane.md): Any React component as a field in the web part property pane
+- [SpContextProvider](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/setup/spcontextprovider.md): Provides SPFx context, web, user and time zone to all components (or pass context and web as props)
+- [SpFluentProvider](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/setup/spfluentprovider.md): Fluent UI v9 provider for SharePoint: unique ids per web part, popups, site theme
+
+## Formatting
+
+- [SpFormatter](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/formatting/spformatter.md): SharePoint column and view formatting JSON
+
+## Pickers
+
+- [AnglePicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/anglepicker.md): Dial for an angle, e.g. the direction of a gradient
+- [CountryPicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/countrypicker.md): Country with flag, searchable
+- [DateRangePicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/daterangepicker.md): Date range with a two-month calendar, also as inline calendar
+- [DateTimePicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/datetimepicker.md): Date and time in one field
+- [FluentIconsPicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/fluenticonspicker.md): Search all Fluent UI icons, returns the icon name
+- [SmartColorPicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/smartcolorpicker.md): Solid color or gradient, with theme colors, presets and copy/paste
+- [SpFilePicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/spfilepicker.md): File dialog: browse sites, libraries and folders, filter by file type
+- [SpListItemPicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/splistitempicker.md): Items of any list by ID or title
+- [SpLocationPicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/splocationpicker.md): Meeting locations and addresses
+- [SpLookupPicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/splookuppicker.md): Lookup values from another list, searched while typing
+- [SpPeoplePicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/sppeoplepicker.md): Search people and groups, with suggestions (me, my manager), single or multiple
+- [SpSitePicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/spsitepicker.md): Search sites (followed sites and Microsoft Graph search)
+- [SpTaxonomyPicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/sptaxonomypicker.md): Managed metadata with term tree and search
+- [SpTeamPicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/spteampicker.md): Search and select Microsoft Teams
+- [ThemeColorPicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/themecolorpicker.md): Swatches of the Fluent theme colors (token, follows light and dark)
+- [TimePicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/timepicker.md): Time with a scrollable clock, 24 or 12 hours, optional seconds
+- [TimeRangePicker](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/pickers/timerangepicker.md): Start and end time, end never before start
+
+## Selects
+
+- [SpColumnSelect](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/selects/spcolumnselect.md): Columns of a list or view, with an icon per field type
+- [SpContentTypeSelect](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/selects/spcontenttypeselect.md): Content types of a list
+- [SpListSelect](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/selects/splistselect.md): Lists and libraries of a site, also multiselect and filter
+- [SpListViewSelect](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/selects/splistviewselect.md): Views of a list
+- [SpSiteGroupSelect](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/selects/spsitegroupselect.md): SharePoint groups of the site (checkboxes)
+
+## Inputs
+
+- [CodeInput](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/inputs/codeinput.md): Code editor (CodeMirror 6) for JSON, JavaScript, CSS, HTML and more
+- [ColorHexInput](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/inputs/colorhexinput.md): Hex color field with validation
+- [CurrencyInput](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/inputs/currencyinput.md): Amount with currency, formatted for the locale, value is a number
+- [FluentEditor](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/inputs/fluenteditor.md): Rich text editor in Fluent UI v9 style, returns HTML
+- [GradientSlider](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/inputs/gradientslider.md): Slider with draggable color stops
+- [PhoneNumberInput](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/inputs/phonenumberinput.md): Phone number with country and international formatting
+- [SpListItemComments](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/inputs/splistitemcomments.md): Comments of a list item: read, add, edit, delete, @mentions
+- [SpUrlInput](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/inputs/spurlinput.md): Hyperlink column: address and display text, value is { Url, Description }
+
+## Display
+
+- [ColorPreview](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/display/colorpreview.md): Color swatch with title
+- [Currency](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/display/currency.md): Amount formatted as currency (read only)
+- [FileIcon](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/display/fileicon.md): Office file type icon for a file name (16 to 96 px)
+- [FluentIconRenderer](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/display/fluenticonrenderer.md): Any Fluent icon by name, loaded on demand
+- [GraphPersona](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/display/graphpersona.md): Persona with photo and presence, profile card on hover
+- [GraphPersonaCard](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/display/graphpersonacard.md): Profile card: contact, manager, direct reports
+- [GraphPersonaPopover](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/display/graphpersonapopover.md): Profile card on hover over any element
+- [PhoneNumber](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/display/phonenumber.md): Phone number with the flag of its country
+- [SpUrl](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/display/spurl.md): Hyperlink column as a link (read only)
+
+## AI
+
+- [AiFormatterGenerator](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/ai/ai-features.md#aiformattergenerator): Describe a column format in words, get SharePoint formatting JSON with live preview
+- [AiProvider](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/ai/aiprovider.md): Connects the AI features with your model: own backend, Azure OpenAI or Claude
+- [AiTextMenu](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/ai/ai-features.md#aitextmenu): Improve, shorten, summarize, fix spelling or translate (de, en, pl, it, es, fr) a text or HTML
+- [FluentEditor AI button](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/ai/ai-features.md#fluenteditor-with-ai-button): The same text actions in the editor ribbon, with undo
+- generateFormatter, aiTextAction: The same features without UI
+
+## Utilities
+
+- [EyeDropper](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/utilities/eyedropper.md): Pick a color from the screen (Chrome, Edge)
+- [ThemeSwitch](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/utilities/themeswitch.md): Switch between light and dark theme
+
+## Optional
+
+- [SpFormatter](https://github.com/rockatanski/spfx-boost-ui/blob/main/docs/components/formatting/spformatter.md): column and view formatting syntax, provider props, actions, inline edit
+- [Full docs in one file](https://github.com/rockatanski/spfx-boost-ui/blob/main/llms-full.txt)

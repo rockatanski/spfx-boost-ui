@@ -1,0 +1,230 @@
+
+
+/* =========================================================
+   FLUENT UI v9 → ms-* NEUTRAL COLOR BRIDGE
+   ========================================================= */
+
+html body {
+
+  /* =========================
+     BACKGROUND COLORS
+     ========================= */
+
+  .ms-bgColor-black,
+  .ms-bgColor-black--hover:hover {
+    background-color: #000000;
+  }
+
+  .ms-bgColor-white,
+  .ms-bgColor-white--hover:hover {
+    background-color: var(--colorNeutralBackground1);
+  }
+
+  .ms-bgColor-neutralDark,
+  .ms-bgColor-neutralDark--hover:hover {
+    background-color: var(--colorNeutralBackgroundInverted);
+  }
+
+  .ms-bgColor-neutralPrimary,
+  .ms-bgColor-neutralPrimary--hover:hover {
+    background-color: var(--colorNeutralBackgroundStatic);
+  }
+
+  .ms-bgColor-neutralPrimaryAlt,
+  .ms-bgColor-neutralPrimaryAlt--hover:hover {
+    background-color: var(--colorNeutralBackgroundInvertedDisabled);
+  }
+
+  .ms-bgColor-neutralSecondary,
+  .ms-bgColor-neutralSecondary--hover:hover {
+    background-color: var(--colorNeutralForeground3);
+  }
+
+  .ms-bgColor-neutralSecondaryAlt,
+  .ms-bgColor-neutralSecondaryAlt--hover:hover {
+    background-color: var(--colorNeutralForeground4);
+  }
+
+  .ms-bgColor-neutralTertiary,
+  .ms-bgColor-neutralTertiary--hover:hover {
+    background-color: var(--colorNeutralForegroundDisabled);
+  }
+
+  .ms-bgColor-neutralTertiaryAlt,
+  .ms-bgColor-neutralTertiaryAlt--hover:hover {
+    background-color: var(--colorNeutralStroke2);
+  }
+
+  .ms-bgColor-neutralQuaternary,
+  .ms-bgColor-neutralQuaternary--hover:hover {
+    background-color: var(--colorNeutralStroke1);
+  }
+
+  .ms-bgColor-neutralQuaternaryAlt,
+  .ms-bgColor-neutralQuaternaryAlt--hover:hover {
+    background-color: var(--colorNeutralBackground4);
+  }
+
+  .ms-bgColor-neutralLight,
+  .ms-bgColor-neutralLight--hover:hover {
+    background-color: var(--colorNeutralBackground3);
+  }
+
+  .ms-bgColor-neutralLighter,
+  .ms-bgColor-neutralLighter--hover:hover {
+    background-color: var(--colorNeutralBackground2);
+  }
+
+  .ms-bgColor-neutralLighterAlt,
+  .ms-bgColor-neutralLighterAlt--hover:hover {
+    background-color: var(--colorNeutralBackground1);
+  }
+
+  /* =========================
+     BORDER COLORS
+     ========================= */
+
+  .ms-borderColor-black,
+  .ms-borderColor-black--hover:hover {
+    border-color: #000000;
+  }
+
+  .ms-borderColor-white,
+  .ms-borderColor-white--hover:hover {
+    border-color: var(--colorNeutralStrokeOnBrand);
+  }
+
+  .ms-borderColor-neutralDark,
+  .ms-borderColor-neutralDark--hover:hover {
+    border-color: var(--colorNeutralStrokeAccessible);
+  }
+
+  .ms-borderColor-neutralPrimary,
+  .ms-borderColor-neutralPrimary--hover:hover {
+    border-color: var(--colorNeutralStroke1);
+  }
+
+  .ms-borderColor-neutralPrimaryAlt,
+  .ms-borderColor-neutralPrimaryAlt--hover:hover {
+    border-color: var(--colorNeutralStroke2);
+  }
+
+  .ms-borderColor-neutralSecondary,
+  .ms-borderColor-neutralSecondary--hover:hover {
+    border-color: var(--colorNeutralForeground3);
+  }
+
+  .ms-borderColor-neutralSecondaryAlt,
+  .ms-borderColor-neutralSecondaryAlt--hover:hover {
+    border-color: var(--colorNeutralForeground4);
+  }
+
+  .ms-borderColor-neutralTertiary,
+  .ms-borderColor-neutralTertiary--hover:hover {
+    border-color: var(--colorNeutralForegroundDisabled);
+  }
+
+  .ms-borderColor-neutralTertiaryAlt,
+  .ms-borderColor-neutralTertiaryAlt--hover:hover {
+    border-color: var(--colorNeutralStroke2);
+  }
+
+  .ms-borderColor-neutralQuaternary,
+  .ms-borderColor-neutralQuaternary--hover:hover {
+    border-color: var(--colorNeutralStroke1);
+  }
+
+  .ms-borderColor-neutralQuaternaryAlt,
+  .ms-borderColor-neutralQuaternaryAlt--hover:hover {
+    border-color: var(--colorNeutralStroke3);
+  }
+
+  .ms-borderColor-neutralLight,
+  .ms-borderColor-neutralLight--hover:hover {
+    border-color: var(--colorNeutralStroke3);
+  }
+
+  .ms-borderColor-neutralLighter,
+  .ms-borderColor-neutralLighter--hover:hover {
+    border-color: var(--colorNeutralBackground3);
+  }
+
+  .ms-borderColor-neutralLighterAlt,
+  .ms-borderColor-neutralLighterAlt--hover:hover {
+    border-color: var(--colorNeutralBackground2);
+  }
+
+  /* =========================
+     FONT COLORS
+     ========================= */
+
+  .ms-fontColor-black,
+  .ms-fontColor-black--hover:hover {
+    color: #000000;
+  }
+
+  .ms-fontColor-white,
+  .ms-fontColor-white--hover:hover {
+    color: var(--colorNeutralForegroundInverted);
+  }
+
+  .ms-fontColor-neutralDark,
+  .ms-fontColor-neutralDark--hover:hover {
+    color: var(--colorNeutralForeground1);
+  }
+
+  .ms-fontColor-neutralPrimary,
+  .ms-fontColor-neutralPrimary--hover:hover {
+    color: var(--colorNeutralForeground2);
+  }
+
+  .ms-fontColor-neutralPrimaryAlt,
+  .ms-fontColor-neutralPrimaryAlt--hover:hover {
+    color: var(--colorNeutralForeground3);
+  }
+
+  .ms-fontColor-neutralSecondary,
+  .ms-fontColor-neutralSecondary--hover:hover {
+    color: var(--colorNeutralForeground4);
+  }
+
+  .ms-fontColor-neutralSecondaryAlt,
+  .ms-fontColor-neutralSecondaryAlt--hover:hover {
+    color: var(--colorNeutralForegroundDisabled);
+  }
+
+  .ms-fontColor-neutralTertiary,
+  .ms-fontColor-neutralTertiary--hover:hover {
+    color: var(--colorNeutralForegroundDisabled);
+  }
+
+  .ms-fontColor-neutralTertiaryAlt,
+  .ms-fontColor-neutralTertiaryAlt--hover:hover {
+    color: var(--colorNeutralStroke1);
+  }
+
+  .ms-fontColor-neutralQuaternary,
+  .ms-fontColor-neutralQuaternary--hover:hover {
+    color: var(--colorNeutralStroke2);
+  }
+
+  .ms-fontColor-neutralQuaternaryAlt,
+  .ms-fontColor-neutralQuaternaryAlt--hover:hover {
+    color: var(--colorNeutralBackground3);
+  }
+
+  .ms-fontColor-neutralLight,
+  .ms-fontColor-neutralLight--hover:hover {
+    color: var(--colorNeutralBackground2);
+  }
+
+  .ms-fontColor-neutralLighter,
+  .ms-fontColor-neutralLighter--hover:hover {
+    color: var(--colorNeutralBackground1);
+  }
+
+  .ms-fontColor-neutralLighterAlt,
+  .ms-fontColor-neutralLighterAlt--hover:hover {
+    color: var(--colorNeutralBackground1);
+  }
+}

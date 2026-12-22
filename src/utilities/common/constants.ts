@@ -1,0 +1,1 @@
+export const SCROLLBAR_HIDE_DELAY = 50

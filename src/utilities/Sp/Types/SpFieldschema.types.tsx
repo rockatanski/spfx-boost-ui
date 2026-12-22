@@ -1,0 +1,53 @@
+import { FieldTypes } from "@pnp/sp/fields";
+
+export type SpFieldschemaType = {
+    AllowMultipleValues?: boolean;
+    CanBeDeleted?: boolean;
+    Choices?: string[];
+    CustomFormatter?: string | undefined;
+    DefaultFormula: string | undefined;
+    DefaultValue: string | undefined;
+    Description: string;
+    Direction: string;
+    EnforceUniqueValues: boolean;
+    EntityPropertyName: string;
+    FieldTypeKind: FieldTypes;
+    Filterable: boolean;
+    FromBaseType: boolean;
+    Group: string;
+    Hidden: boolean;
+    Id: string;
+    Indexed: boolean;
+    IndexStatus: number;
+    InternalName: string;
+    JSLink: string;
+    PinnedToFiltersPane: boolean;
+    ReadOnlyField: boolean;
+    Required: boolean;
+    SchemaXml: string;
+    Scope: string;
+    Sealed: boolean;
+    ShowInFiltersPane: number;
+    Sortable: boolean;
+    StaticName: string;
+    Title: string;
+    TypeAsString: string;
+    TypeDisplayName: string;
+    TypeShortDescription: string;
+    ValidationFormula: string | undefined;
+    ValidationMessage: string | undefined;
+    LookupField?: string;
+    LookupList?: string;
+    LookupWebId?: string;
+    TermSetId?: string;
+    AnchorId?: string;
+    MultiChoices?: string[];
+    RichText?: boolean;
+    /** Note field: append changes to existing text (entries of the versions) */
+    AppendOnly?: boolean;
+    CreateValuesInEditForm?: boolean;
+    FillInChoice?: boolean;
+    DisplayFormat?: number;
+    SelectionMode?: number;
+    CurrencyLocaleId?: number;
+}
