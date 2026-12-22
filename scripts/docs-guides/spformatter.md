@@ -16,7 +16,7 @@ const statusFormatter = {
   elmType: 'div',
   attributes: { class: "=if(@currentField == 'Done', 'sp-field-severity--good', 'sp-field-severity--warning')" },
   children: [
-    { elmType: 'span', attributes: { iconName: "=if(@currentField == 'Done', 'CheckMark', 'Error')" } },
+    { elmType: 'span', style: { padding: '0 4px' }, attributes: { iconName: "=if(@currentField == 'Done', 'CheckMark', 'Error')" } },
     { elmType: 'span', txtContent: '@currentField' },
   ],
 };
@@ -30,6 +30,10 @@ export const MyList = ({ items }) => (
   </SpFormatterProvider>
 );
 ```
+
+With three items (`Done`, `In progress` and `Planned`) this renders:
+
+![SpFormatter: Quick start](../../images/formatting/spformatter/quick-start.png)
 
 ## The building blocks
 
