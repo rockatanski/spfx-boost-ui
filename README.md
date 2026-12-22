@@ -15,10 +15,16 @@ Click an image to open the docs of the component. All of them live: [Storybook](
 <table>
 <tr><td colspan="3" align="center"><a href="docs/components/formatting/spformatter.md"><img src="docs/images/formatting/spformatter/inline-edit-with-editors-per-field-type.png" width="820" alt="SpFormatter: column formatting and inline edit"></a><br><sub><b>SpFormatter: column formatting and inline edit</b></sub></td></tr>
 <tr>
-<td width="33%" align="center" valign="top"><a href="docs/components/formatting/spformatter.md"><img src="docs/images/formatting/spformatter/choice-as-pill-with-icon.png" width="260" alt="Choice as pill"></a><br><sub><b>Choice as pill</b></sub></td>
-<td width="33%" align="center" valign="top"><a href="docs/components/formatting/spformatter.md"><img src="docs/images/formatting/spformatter/number-as-data-bar.png" width="260" alt="Number as data bar"></a><br><sub><b>Number as data bar</b></sub></td>
-<td width="33%" align="center" valign="top"><a href="docs/components/formatting/spformatter.md"><img src="docs/images/formatting/spformatter/gallery-tiles-view-formatting.png" width="260" alt="Gallery tiles"></a><br><sub><b>Gallery tiles</b></sub></td>
+<td width="33%" align="center" valign="top"><a href="docs/components/formatting/spformatter.md"><img src="docs/images/formatting/spformatter/approval-buttons.png" width="260" alt="Approval buttons"></a><br><sub><b>Approval buttons</b></sub></td>
+<td width="33%" align="center" valign="top"><a href="docs/components/formatting/spformatter.md"><img src="docs/images/formatting/spformatter/number-as-star-rating.png" width="260" alt="Star rating"></a><br><sub><b>Star rating</b></sub></td>
+<td width="33%" align="center" valign="top"><a href="docs/components/formatting/spformatter.md"><img src="docs/images/formatting/spformatter/trend-compared-with-another-column.png" width="260" alt="Trend"></a><br><sub><b>Trend</b></sub></td>
 </tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="docs/components/formatting/spformatter.md"><img src="docs/images/formatting/spformatter/several-people-as-avatars.png" width="260" alt="Team avatars"></a><br><sub><b>Team avatars</b></sub></td>
+<td width="33%" align="center" valign="top"><a href="docs/components/formatting/spformatter.md"><img src="docs/images/formatting/spformatter/multiple-choices-as-tags.png" width="260" alt="Tags"></a><br><sub><b>Tags</b></sub></td>
+<td width="33%" align="center" valign="top"><a href="docs/components/formatting/spformatter.md"><img src="docs/images/formatting/spformatter/date-as-calendar-sheet.png" width="260" alt="Calendar sheet"></a><br><sub><b>Calendar sheet</b></sub></td>
+</tr>
+<tr><td colspan="3" align="center"><a href="docs/components/formatting/spformatter.md"><img src="docs/images/formatting/spformatter/gallery-tiles-view-formatting.png" width="620" alt="Gallery tiles (view formatting)"></a><br><sub><b>Gallery tiles (view formatting)</b></sub></td></tr>
 </table>
 
 ### SharePoint and Microsoft 365 pickers

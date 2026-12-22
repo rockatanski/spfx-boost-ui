@@ -567,6 +567,360 @@ const formatter = {
 <SpFormatterRenderField fieldCf={formatter} row={item} rowIndex={index} currentFieldName="Owner" />
 ```
 
+### Number as star rating
+
+
+![SpFormatter: Number as star rating](../../images/formatting/spformatter/number-as-star-rating.png)
+
+```tsx
+const formatter = {
+  "elmType": "div",
+  "style": {
+    "display": "flex",
+    "align-items": "center",
+    "gap": "2px",
+    "font-size": "18px"
+  },
+  "children": [
+    {
+      "elmType": "span",
+      "attributes": {
+        "iconName": "=if(@currentField >= 1, 'FavoriteStarFill', 'FavoriteStar')"
+      },
+      "style": {
+        "color": "=if(@currentField >= 1, '#eaa300', '#c8c6c4')"
+      }
+    },
+    {
+      "elmType": "span",
+      "attributes": {
+        "iconName": "=if(@currentField >= 2, 'FavoriteStarFill', 'FavoriteStar')"
+      },
+      "style": {
+        "color": "=if(@currentField >= 2, '#eaa300', '#c8c6c4')"
+      }
+    },
+    {
+      "elmType": "span",
+      "attributes": {
+        "iconName": "=if(@currentField >= 3, 'FavoriteStarFill', 'FavoriteStar')"
+      },
+      "style": {
+        "color": "=if(@currentField >= 3, '#eaa300', '#c8c6c4')"
+      }
+    },
+    {
+      "elmType": "span",
+      "attributes": {
+        "iconName": "=if(@currentField >= 4, 'FavoriteStarFill', 'FavoriteStar')"
+      },
+      "style": {
+        "color": "=if(@currentField >= 4, '#eaa300', '#c8c6c4')"
+      }
+    },
+    {
+      "elmType": "span",
+      "attributes": {
+        "iconName": "=if(@currentField >= 5, 'FavoriteStarFill', 'FavoriteStar')"
+      },
+      "style": {
+        "color": "=if(@currentField >= 5, '#eaa300', '#c8c6c4')"
+      }
+    },
+    {
+      "elmType": "span",
+      "txtContent": "=@currentField + ' / 5'",
+      "style": {
+        "margin-left": "8px",
+        "font-size": "13px"
+      }
+    }
+  ]
+};
+
+<SpFormatterRenderField fieldCf={formatter} row={item} rowIndex={index} currentFieldName="Rating" />
+```
+
+### Trend compared with another column
+
+
+![SpFormatter: Trend compared with another column](../../images/formatting/spformatter/trend-compared-with-another-column.png)
+
+```tsx
+const formatter = {
+  "elmType": "div",
+  "style": {
+    "display": "flex",
+    "align-items": "center",
+    "gap": "8px"
+  },
+  "children": [
+    {
+      "elmType": "span",
+      "txtContent": "=@currentField + 'k €'",
+      "style": {
+        "font-size": "18px",
+        "font-weight": "600",
+        "min-width": "64px"
+      }
+    },
+    {
+      "elmType": "span",
+      "attributes": {
+        "iconName": "=if(@currentField > [$LastMonth], 'SortUp', if(@currentField < [$LastMonth], 'SortDown', 'Remove'))"
+      },
+      "style": {
+        "color": "=if(@currentField > [$LastMonth], '#107c10', if(@currentField < [$LastMonth], '#c50f1f', '#616161'))"
+      }
+    },
+    {
+      "elmType": "span",
+      "txtContent": "=abs(round((Number(@currentField) - Number([$LastMonth])) / Number([$LastMonth]) * 100)) + ' %'",
+      "style": {
+        "color": "=if(@currentField > [$LastMonth], '#107c10', if(@currentField < [$LastMonth], '#c50f1f', '#616161'))"
+      }
+    }
+  ]
+};
+
+<SpFormatterRenderField fieldCf={formatter} row={item} rowIndex={index} currentFieldName="Revenue" />
+```
+
+### Multiple choices as tags
+
+
+![SpFormatter: Multiple choices as tags](../../images/formatting/spformatter/multiple-choices-as-tags.png)
+
+```tsx
+const formatter = {
+  "elmType": "div",
+  "style": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "gap": "6px"
+  },
+  "children": [
+    {
+      "forEach": "tag in @currentField",
+      "elmType": "span",
+      "txtContent": "[$tag]",
+      "style": {
+        "padding": "1px 8px",
+        "border-radius": "4px",
+        "border": "1px solid",
+        "font-size": "13px",
+        "color": "=if([$tag] == 'HR', '#8764b8', if([$tag] == 'Finance', '#107c10', if([$tag] == 'Legal', '#a4262c', if([$tag] == 'IT', '#0f6cbd', '#8a5700'))))"
+      }
+    }
+  ]
+};
+
+<SpFormatterRenderField fieldCf={formatter} row={item} rowIndex={index} currentFieldName="Tags" />
+```
+
+### Several people as avatars
+
+
+![SpFormatter: Several people as avatars](../../images/formatting/spformatter/several-people-as-avatars.png)
+
+```tsx
+const formatter = {
+  "elmType": "div",
+  "style": {
+    "display": "flex",
+    "align-items": "center",
+    "padding-left": "8px"
+  },
+  "children": [
+    {
+      "forEach": "member in @currentField",
+      "elmType": "div",
+      "attributes": {
+        "title": "[$member.title]"
+      },
+      "txtContent": "=substring([$member.title], 0, 1)",
+      "style": {
+        "display": "=if(loopIndex('member') < 3, 'flex', 'none')",
+        "width": "30px",
+        "height": "30px",
+        "margin-left": "-8px",
+        "align-items": "center",
+        "justify-content": "center",
+        "border-radius": "50%",
+        "border": "2px solid white",
+        "color": "white",
+        "font-size": "12px",
+        "background-color": "=if(loopIndex('member') == 0, '#0f6cbd', if(loopIndex('member') == 1, '#8764b8', '#038387'))"
+      }
+    },
+    {
+      "elmType": "span",
+      "txtContent": "='+' + (length(@currentField) - 3)",
+      "style": {
+        "display": "=if(length(@currentField) > 3, 'inline', 'none')",
+        "margin-left": "6px",
+        "font-size": "13px"
+      }
+    }
+  ]
+};
+
+<SpFormatterRenderField fieldCf={formatter} row={item} rowIndex={index} currentFieldName="Team" />
+```
+
+### Date as calendar sheet
+
+
+![SpFormatter: Date as calendar sheet](../../images/formatting/spformatter/date-as-calendar-sheet.png)
+
+```tsx
+const formatter = {
+  "elmType": "div",
+  "style": {
+    "display": "flex",
+    "align-items": "center",
+    "gap": "12px"
+  },
+  "children": [
+    {
+      "elmType": "div",
+      "style": {
+        "width": "48px",
+        "border-radius": "6px",
+        "border": "1px solid #d1d1d1",
+        "overflow": "hidden",
+        "text-align": "center"
+      },
+      "children": [
+        {
+          "elmType": "div",
+          "txtContent": "=substring('JanFebMarAprMayJunJulAugSepOctNovDec', getMonth(@currentField) * 3, getMonth(@currentField) * 3 + 3)",
+          "style": {
+            "background-color": "#c50f1f",
+            "color": "white",
+            "font-size": "11px",
+            "line-height": "16px"
+          }
+        },
+        {
+          "elmType": "div",
+          "txtContent": "=getDate(@currentField)",
+          "style": {
+            "font-size": "20px",
+            "font-weight": "600",
+            "line-height": "30px"
+          }
+        }
+      ]
+    },
+    {
+      "elmType": "span",
+      "txtContent": "='in ' + round((Number(@currentField) - Number(@now)) / 86400000) + ' days'"
+    }
+  ]
+};
+
+<SpFormatterRenderField fieldCf={formatter} row={item} rowIndex={index} currentFieldName="EventDate" />
+```
+
+### Approval buttons
+
+Two buttons with `customRowAction`. After a click the answer is saved in `onAction` and shown instead of the buttons.
+![SpFormatter: Approval buttons](../../images/formatting/spformatter/approval-buttons.png)
+
+```tsx
+const formatter = {
+  "elmType": "div",
+  "style": {
+    "display": "flex",
+    "gap": "8px",
+    "min-height": "28px",
+    "align-items": "center"
+  },
+  "children": [
+    {
+      "elmType": "button",
+      "customRowAction": {
+        "action": "setValue",
+        "actionInput": {
+          "Approval": "Approved"
+        }
+      },
+      "style": {
+        "display": "=if(@currentField == 'Pending', 'flex', 'none')",
+        "align-items": "center",
+        "gap": "6px",
+        "padding": "4px 10px",
+        "border": "1px solid #107c10",
+        "border-radius": "4px",
+        "background-color": "white",
+        "font-family": "inherit",
+        "color": "#107c10",
+        "cursor": "pointer"
+      },
+      "children": [
+        {
+          "elmType": "span",
+          "attributes": {
+            "iconName": "Accept"
+          }
+        },
+        {
+          "elmType": "span",
+          "txtContent": "Approve"
+        }
+      ]
+    },
+    {
+      "elmType": "button",
+      "customRowAction": {
+        "action": "setValue",
+        "actionInput": {
+          "Approval": "Rejected"
+        }
+      },
+      "style": {
+        "display": "=if(@currentField == 'Pending', 'flex', 'none')",
+        "align-items": "center",
+        "gap": "6px",
+        "padding": "4px 10px",
+        "border": "1px solid #c50f1f",
+        "border-radius": "4px",
+        "background-color": "white",
+        "font-family": "inherit",
+        "color": "#c50f1f",
+        "cursor": "pointer"
+      },
+      "children": [
+        {
+          "elmType": "span",
+          "attributes": {
+            "iconName": "Cancel"
+          }
+        },
+        {
+          "elmType": "span",
+          "txtContent": "Reject"
+        }
+      ]
+    },
+    {
+      "elmType": "span",
+      "txtContent": "@currentField",
+      "style": {
+        "display": "=if(@currentField == 'Pending', 'none', 'inline')",
+        "font-weight": "600",
+        "color": "=if(@currentField == 'Approved', '#107c10', '#c50f1f')"
+      }
+    }
+  ]
+};
+
+<SpFormatterProvider {...providerProps} onAction={save}> // receives { action: 'setValue', actionInput: { Approval: 'Approved' } }
+  <SpFormatterRenderField fieldCf={formatter} row={item} rowIndex={index} currentFieldName="Approval" />
+</SpFormatterProvider>
+```
+
 ### Gallery tiles (view formatting)
 
 
@@ -575,49 +929,93 @@ const formatter = {
 ```tsx
 const viewFormatter = {
   "tileProps": {
-    "height": 140,
+    "height": 156,
     "width": 240,
     "hideSelection": true,
     "formatter": {
       "elmType": "div",
       "style": {
-        "padding": "12px",
+        "width": "240px",
+        "height": "156px",
+        "box-sizing": "border-box",
+        "overflow": "hidden",
         "border": "1px solid #e0e0e0",
         "border-radius": "8px",
-        "height": "116px",
         "display": "flex",
         "flex-direction": "column",
-        "gap": "8px",
         "background-color": "white"
       },
       "children": [
         {
           "elmType": "div",
           "style": {
-            "font-weight": "600",
-            "font-size": "15px"
-          },
-          "txtContent": "[$Title]"
+            "height": "6px",
+            "background-color": "=if([$Status] == 'Done', '#107c10', if([$Status] == 'In progress', '#eaa300', '#0f6cbd'))"
+          }
         },
         {
           "elmType": "div",
-          "txtContent": "='Owner: ' + [$Owner.title]"
-        },
-        {
-          "elmType": "div",
-          "txtContent": "='Budget: ' + [$Budget] + ' EUR'"
-        },
-        {
-          "elmType": "div",
-          "attributes": {
-            "class": "=if([$Status] == 'Done', 'sp-field-severity--good', 'sp-field-severity--warning')"
-          },
           "style": {
-            "padding": "2px 8px",
-            "border-radius": "4px",
-            "width": "fit-content"
+            "padding": "12px",
+            "display": "flex",
+            "flex-direction": "column",
+            "gap": "6px",
+            "flex": "1"
           },
-          "txtContent": "[$Status]"
+          "children": [
+            {
+              "elmType": "div",
+              "style": {
+                "font-weight": "600",
+                "font-size": "15px"
+              },
+              "txtContent": "[$Title]"
+            },
+            {
+              "elmType": "div",
+              "style": {
+                "font-size": "22px",
+                "font-weight": "600"
+              },
+              "txtContent": "=Number([$Budget]) / 1000 + 'k €'"
+            },
+            {
+              "elmType": "div",
+              "style": {
+                "display": "flex",
+                "align-items": "center",
+                "gap": "6px",
+                "margin-top": "auto",
+                "color": "#616161",
+                "font-size": "13px"
+              },
+              "children": [
+                {
+                  "elmType": "span",
+                  "attributes": {
+                    "iconName": "Contact"
+                  }
+                },
+                {
+                  "elmType": "span",
+                  "txtContent": "[$Owner.title]"
+                },
+                {
+                  "elmType": "span",
+                  "attributes": {
+                    "iconName": "Calendar"
+                  },
+                  "style": {
+                    "margin-left": "auto"
+                  }
+                },
+                {
+                  "elmType": "span",
+                  "txtContent": "[$DueDate.displayValue]"
+                }
+              ]
+            }
+          ]
         }
       ]
     }
