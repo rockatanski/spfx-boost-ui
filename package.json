@@ -1,6 +1,6 @@
 {
   "name": "spfx-boost-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Fluent UI v9 components for SharePoint and Microsoft 365: SharePoint pickers, column formatter, date/time, color and rich text inputs.",
   "license": "MIT",
   "homepage": "https://github.com/rockatanski/spfx-boost-ui#readme",
