@@ -62,10 +62,12 @@ export * from "./Time/getDateTimeValues"
 export * from "./Time/getTimeValues"
 export * from "./Time/minMaxTime"
 export * from "./Time/setDateTimeValues"
+export * from "./Time/types"
 
 //Window
 export * from "./window/getWebOrigin"
 export * from "./window/getSiteLanguage"
+export * from "./window/getBrowserLanguage"
 
 //Popup and selection types
 export * from "./common/types/OpenChange"
