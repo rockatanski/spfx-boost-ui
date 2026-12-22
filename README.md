@@ -114,9 +114,7 @@ To document a new variant, add a story and run both commands again.
 
 ## Status
 
-- One library, installable as a whole or per component (shadcn-style registry and CLI): planned.
 - Languages: de, en, pl, it, es, fr.
-- License, backend services, SmartForm, SmartTable and Kanban are not part of this library.
 
 ## License
 
