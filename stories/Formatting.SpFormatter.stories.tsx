@@ -10,7 +10,7 @@ import { getIconClassName } from '@fluentui/style-utilities';
 import { Variants } from './_helpers';
 
 /** Field types of the list (Feldname -> SharePoint type) and field schemas (for [$Field] references and [!Field.DisplayName]) */
-const rowSchema = { Title: 'Text', Status: 'Choice', Progress: 'Number', DueDate: 'DateTime', Owner: 'User', Budget: 'Currency' };
+const rowSchema = { Title: 'Text', Status: 'Choice', Progress: 'Number', DueDate: 'DateTime', Owner: 'User', Budget: 'Currency', Rating: 'Number', Revenue: 'Number', LastMonth: 'Number', Tags: 'MultiChoice', Team: 'UserMulti', EventDate: 'DateTime', Approval: 'Choice' };
 const fieldSchemas = Object.keys(rowSchema).map((InternalName) => ({ InternalName, Title: InternalName }));
 const providerProps = { rowSchema, fieldSchemas, getIconClassName, me: 'anna.schneider@contoso.com', currentWeb: 'https://contoso.sharepoint.com/sites/demo', timeZone: 'Europe/Berlin', locale: 'en-US', now: new Date('2026-12-19T10:00:00Z') };
 
@@ -68,8 +68,8 @@ const fieldCode = (cf: object, field: string) =>
   `const formatter = ${json(cf)};\n\n<SpFormatterRenderField fieldCf={formatter} row={item} rowIndex={index} currentFieldName="${field}" />`;
 const code = (c: string) => ({ docs: { source: { code: c } } });
 
-const Column: React.FC<{ cf: any; field: string }> = ({ cf, field }) => (
-  <Variants vertical items={rows.map((row, i) => ({ label: row.Title, node: <SpFormatterRenderField fieldCf={cf} row={row} rowIndex={i} currentFieldName={field} /> }))} />
+const Column: React.FC<{ cf: any; field: string; items?: Record<string, any>[] }> = ({ cf, field, items = rows }) => (
+  <Variants vertical items={items.map((row, i) => ({ label: row.Title, node: <SpFormatterRenderField fieldCf={cf} row={row} rowIndex={i} currentFieldName={field} /> }))} />
 );
 
 /** Same formatting as the code in "Quick start" of the guide (scripts/docs-guides/spformatter.md) */
@@ -91,15 +91,231 @@ export const DataBar: Story = { name: 'Number as data bar', parameters: code(fie
 export const DueDate: Story = { name: 'Date with overdue highlight', parameters: code(fieldCode(dueDate, 'DueDate')), render: () => <Column cf={dueDate} field="DueDate" /> };
 export const Person: Story = { name: 'Person with mail link', parameters: code(fieldCode(person, 'Owner')), render: () => <Column cf={person} field="Owner" /> };
 
+const ratingRows = [
+  { ID: 1, Title: 'Laptop 14"', Rating: '5' },
+  { ID: 2, Title: 'Headset', Rating: '3' },
+  { ID: 3, Title: 'Docking station', Rating: '4' },
+];
+const rating = {
+  elmType: 'div',
+  style: { display: 'flex', 'align-items': 'center', gap: '2px', 'font-size': '18px' },
+  children: [
+    ...[1, 2, 3, 4, 5].map((star) => ({
+      elmType: 'span',
+      attributes: { iconName: `=if(@currentField >= ${star}, 'FavoriteStarFill', 'FavoriteStar')` },
+      style: { color: `=if(@currentField >= ${star}, '#eaa300', '#c8c6c4')` },
+    })),
+    { elmType: 'span', txtContent: "=@currentField + ' / 5'", style: { 'margin-left': '8px', 'font-size': '13px' } },
+  ],
+};
+export const Rating: Story = { name: 'Number as star rating', parameters: code(fieldCode(rating, 'Rating')), render: () => <Column cf={rating} field="Rating" items={ratingRows} /> };
+
+const trendRows = [
+  { ID: 1, Title: 'Germany', Revenue: '128', LastMonth: '104' },
+  { ID: 2, Title: 'Poland', Revenue: '76', LastMonth: '82' },
+  { ID: 3, Title: 'Italy', Revenue: '54', LastMonth: '54' },
+];
+const trend = {
+  elmType: 'div',
+  style: { display: 'flex', 'align-items': 'center', gap: '8px' },
+  children: [
+    { elmType: 'span', txtContent: "=@currentField + 'k €'", style: { 'font-size': '18px', 'font-weight': '600', 'min-width': '64px' } },
+    {
+      elmType: 'span',
+      attributes: { iconName: "=if(@currentField > [$LastMonth], 'SortUp', if(@currentField < [$LastMonth], 'SortDown', 'Remove'))" },
+      style: { color: "=if(@currentField > [$LastMonth], '#107c10', if(@currentField < [$LastMonth], '#c50f1f', '#616161'))" },
+    },
+    {
+      elmType: 'span',
+      txtContent: "=abs(round((Number(@currentField) - Number([$LastMonth])) / Number([$LastMonth]) * 100)) + ' %'",
+      style: { color: "=if(@currentField > [$LastMonth], '#107c10', if(@currentField < [$LastMonth], '#c50f1f', '#616161'))" },
+    },
+  ],
+};
+export const Trend: Story = {
+  name: 'Trend compared with another column',
+  parameters: code(fieldCode(trend, 'Revenue')),
+  render: () => <Column cf={trend} field="Revenue" items={trendRows} />,
+};
+
+const tagRows = [
+  { ID: 1, Title: 'Onboarding guide', Tags: ['HR', 'New'] },
+  { ID: 2, Title: 'Travel policy', Tags: ['HR', 'Finance', 'Legal'] },
+  { ID: 3, Title: 'VPN setup', Tags: ['IT'] },
+];
+const tags = {
+  elmType: 'div',
+  style: { display: 'flex', 'flex-wrap': 'wrap', gap: '6px' },
+  children: [
+    {
+      forEach: 'tag in @currentField',
+      elmType: 'span',
+      txtContent: '[$tag]',
+      style: {
+        padding: '1px 8px',
+        'border-radius': '4px',
+        border: '1px solid',
+        'font-size': '13px',
+        color: "=if([$tag] == 'HR', '#8764b8', if([$tag] == 'Finance', '#107c10', if([$tag] == 'Legal', '#a4262c', if([$tag] == 'IT', '#0f6cbd', '#8a5700'))))",
+      },
+    },
+  ],
+};
+export const Tags: Story = { name: 'Multiple choices as tags', parameters: code(fieldCode(tags, 'Tags')), render: () => <Column cf={tags} field="Tags" items={tagRows} /> };
+
+const people = [
+  { id: '7', title: 'Anna Schneider', email: 'anna.schneider@contoso.com' },
+  { id: '8', title: 'Piotr Nowak', email: 'piotr.nowak@contoso.com' },
+  { id: '9', title: 'Lucia Rossi', email: 'lucia.rossi@contoso.com' },
+  { id: '10', title: 'Marie Dubois', email: 'marie.dubois@contoso.com' },
+  { id: '11', title: 'Jonas Weber', email: 'jonas.weber@contoso.com' },
+];
+const teamRows = [
+  { ID: 1, Title: 'Website', Team: people },
+  { ID: 2, Title: 'Trade fair', Team: people.slice(1, 3) },
+  { ID: 3, Title: 'Office move', Team: people.slice(2, 5) },
+];
+const team = {
+  elmType: 'div',
+  style: { display: 'flex', 'align-items': 'center', 'padding-left': '8px' },
+  children: [
+    {
+      forEach: 'member in @currentField',
+      elmType: 'div',
+      attributes: { title: '[$member.title]' },
+      txtContent: '=substring([$member.title], 0, 1)',
+      style: {
+        display: "=if(loopIndex('member') < 3, 'flex', 'none')",
+        width: '30px',
+        height: '30px',
+        'margin-left': '-8px',
+        'align-items': 'center',
+        'justify-content': 'center',
+        'border-radius': '50%',
+        border: '2px solid white',
+        color: 'white',
+        'font-size': '12px',
+        'background-color': "=if(loopIndex('member') == 0, '#0f6cbd', if(loopIndex('member') == 1, '#8764b8', '#038387'))",
+      },
+    },
+    {
+      elmType: 'span',
+      txtContent: "='+' + (length(@currentField) - 3)",
+      style: { display: "=if(length(@currentField) > 3, 'inline', 'none')", 'margin-left': '6px', 'font-size': '13px' },
+    },
+  ],
+};
+export const Team: Story = { name: 'Several people as avatars', parameters: code(fieldCode(team, 'Team')), render: () => <Column cf={team} field="Team" items={teamRows} /> };
+
+const eventRows = [
+  { ID: 1, Title: 'Release 2.5', EventDate: '2026-12-21T12:00:00Z' },
+  { ID: 2, Title: 'Customer day', EventDate: '2027-01-14T12:00:00Z' },
+];
+const calendarSheet = {
+  elmType: 'div',
+  style: { display: 'flex', 'align-items': 'center', gap: '12px' },
+  children: [
+    {
+      elmType: 'div',
+      style: { width: '48px', 'border-radius': '6px', border: '1px solid #d1d1d1', overflow: 'hidden', 'text-align': 'center' },
+      children: [
+        {
+          elmType: 'div',
+          txtContent: "=substring('JanFebMarAprMayJunJulAugSepOctNovDec', getMonth(@currentField) * 3, getMonth(@currentField) * 3 + 3)",
+          style: { 'background-color': '#c50f1f', color: 'white', 'font-size': '11px', 'line-height': '16px' },
+        },
+        { elmType: 'div', txtContent: '=getDate(@currentField)', style: { 'font-size': '20px', 'font-weight': '600', 'line-height': '30px' } },
+      ],
+    },
+    { elmType: 'span', txtContent: "='in ' + round((Number(@currentField) - Number(@now)) / 86400000) + ' days'" },
+  ],
+};
+export const CalendarSheet: Story = {
+  name: 'Date as calendar sheet',
+  parameters: code(fieldCode(calendarSheet, 'EventDate')),
+  render: () => <Column cf={calendarSheet} field="EventDate" items={eventRows} />,
+};
+
+const approvalRows = [
+  { ID: 1, Title: 'Vacation, Piotr Nowak', Approval: 'Pending' },
+  { ID: 2, Title: 'New laptop, Lucia Rossi', Approval: 'Pending' },
+  { ID: 3, Title: 'Training, Anna Schneider', Approval: 'Approved' },
+];
+const approvalButton = (label: string, value: string, iconName: string, color: string) => ({
+  elmType: 'button',
+  customRowAction: { action: 'setValue', actionInput: { Approval: value } },
+  style: {
+    display: "=if(@currentField == 'Pending', 'flex', 'none')",
+    'align-items': 'center',
+    gap: '6px',
+    padding: '4px 10px',
+    border: `1px solid ${color}`,
+    'border-radius': '4px',
+    'background-color': 'white',
+    'font-family': 'inherit',
+    color,
+    cursor: 'pointer',
+  },
+  children: [
+    { elmType: 'span', attributes: { iconName } },
+    { elmType: 'span', txtContent: label },
+  ],
+});
+const approval = {
+  elmType: 'div',
+  style: { display: 'flex', gap: '8px', 'min-height': '28px', 'align-items': 'center' },
+  children: [
+    approvalButton('Approve', 'Approved', 'Accept', '#107c10'),
+    approvalButton('Reject', 'Rejected', 'Cancel', '#c50f1f'),
+    {
+      elmType: 'span',
+      txtContent: '@currentField',
+      style: {
+        display: "=if(@currentField == 'Pending', 'none', 'inline')",
+        'font-weight': '600',
+        color: "=if(@currentField == 'Approved', '#107c10', '#c50f1f')",
+      },
+    },
+  ],
+};
+const ApprovalColumn: React.FC = () => {
+  const [items, setItems] = React.useState<Record<string, any>[]>(approvalRows);
+  const onAction = (data: FormatterRowActionData, row?: Record<string, any>) => {
+    if (data.action === 'setValue' && row) setItems((prev) => prev.map((r) => (r.ID === row.ID ? { ...r, ...data.actionInput } : r)));
+  };
+  return <SpFormatterProvider {...providerProps} onAction={onAction}><Column cf={approval} field="Approval" items={items} /></SpFormatterProvider>;
+};
+export const Approval: Story = {
+  name: 'Approval buttons',
+  parameters: {
+    docs: {
+      description: { story: 'Two buttons with `customRowAction`. After a click the answer is saved in `onAction` and shown instead of the buttons.' },
+      source: { code: `const formatter = ${json(approval)};
+
+<SpFormatterProvider {...providerProps} onAction={save}> // receives { action: 'setValue', actionInput: { Approval: 'Approved' } }
+  <SpFormatterRenderField fieldCf={formatter} row={item} rowIndex={index} currentFieldName="Approval" />
+</SpFormatterProvider>` },
+    },
+  },
+  render: () => <ApprovalColumn />,
+};
+
 const tileCf = {
-  tileProps: { height: 140, width: 240, hideSelection: true, formatter: {
+  tileProps: { height: 156, width: 240, hideSelection: true, formatter: {
     elmType: 'div',
-    style: { padding: '12px', border: '1px solid #e0e0e0', 'border-radius': '8px', height: '116px', display: 'flex', 'flex-direction': 'column', gap: '8px', 'background-color': 'white' },
+    style: { width: '240px', height: '156px', 'box-sizing': 'border-box', overflow: 'hidden', border: '1px solid #e0e0e0', 'border-radius': '8px', display: 'flex', 'flex-direction': 'column', 'background-color': 'white' },
     children: [
-      { elmType: 'div', style: { 'font-weight': '600', 'font-size': '15px' }, txtContent: '[$Title]' },
-      { elmType: 'div', txtContent: "='Owner: ' + [$Owner.title]" },
-      { elmType: 'div', txtContent: "='Budget: ' + [$Budget] + ' EUR'" },
-      { elmType: 'div', attributes: { class: "=if([$Status] == 'Done', 'sp-field-severity--good', 'sp-field-severity--warning')" }, style: { padding: '2px 8px', 'border-radius': '4px', width: 'fit-content' }, txtContent: '[$Status]' },
+      { elmType: 'div', style: { height: '6px', 'background-color': "=if([$Status] == 'Done', '#107c10', if([$Status] == 'In progress', '#eaa300', '#0f6cbd'))" } },
+      { elmType: 'div', style: { padding: '12px', display: 'flex', 'flex-direction': 'column', gap: '6px', flex: '1' }, children: [
+        { elmType: 'div', style: { 'font-weight': '600', 'font-size': '15px' }, txtContent: '[$Title]' },
+        { elmType: 'div', style: { 'font-size': '22px', 'font-weight': '600' }, txtContent: "=Number([$Budget]) / 1000 + 'k €'" },
+        { elmType: 'div', style: { display: 'flex', 'align-items': 'center', gap: '6px', 'margin-top': 'auto', color: '#616161', 'font-size': '13px' }, children: [
+          { elmType: 'span', attributes: { iconName: 'Contact' } },
+          { elmType: 'span', txtContent: '[$Owner.title]' },
+          { elmType: 'span', attributes: { iconName: 'Calendar' }, style: { 'margin-left': 'auto' } },
+          { elmType: 'span', txtContent: '[$DueDate.displayValue]' },
+        ] },
+      ] },
     ],
   } },
 };
