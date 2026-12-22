@@ -39,3 +39,6 @@ declare module "*.css" {
     const content: { [className: string]: string };
     export default content;
 }
+
+/** SPFx AMD define for the localized resource files (src/i18n) */
+declare const define: <T>(deps: string[], factory: () => T) => void

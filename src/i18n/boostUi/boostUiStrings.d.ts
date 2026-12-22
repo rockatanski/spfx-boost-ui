@@ -431,6 +431,3 @@ declare module 'BoostUiStrings' {
   const strings: BoostUiStringsProps;
   export = strings;
 }
-
-/** SPFx AMD define for the localized resource files */
-declare const define: <T>(deps: string[], factory: () => T) => void

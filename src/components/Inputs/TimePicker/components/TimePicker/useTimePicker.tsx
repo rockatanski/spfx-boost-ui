@@ -49,6 +49,8 @@ export const useTimePicker = (props: TimePickerProps, ref: React.Ref<HTMLInputEl
       min,
       max,
       required,
+      digitalClock: _digitalClock,
+      popupSurface: _popupSurface,
       ...rootProps
   } = props
 

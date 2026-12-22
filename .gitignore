@@ -1,6 +1,8 @@
 node_modules
-lib
+/lib
 storybook-static
 *.tsbuildinfo
 .DS_Store
 .storybook/storybook.lock
+/styles
+*.tgz

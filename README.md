@@ -4,6 +4,8 @@ Fluent UI v9 components for **SharePoint and Microsoft 365**: people, lookup, ta
 
 **[All components (pickers, selects, inputs, utilities)](docs/README.md)** · every component has its sizes, appearances and states, code examples and a props table, like the Fluent UI docs.
 
+**[Documentation on cursorrebels.com](https://cursorrebels.com/docs/boost-ui/ui-overview)** · the same pages with live examples, search and versions.
+
 ## Preview
 
 Click an image to open the docs of the component. All of them live: [Storybook](https://rockatanski.github.io/spfx-boost-ui/).
@@ -70,7 +72,7 @@ Click an image to open the docs of the component. All of them live: [Storybook](
 npm install spfx-boost-ui @fluentui/react-components
 ```
 
-Setup in an SPFx solution (texts, providers, Graph permissions): **[Getting started](docs/components/setup/getting-started.md)**
+Setup in an SPFx solution (texts, providers, Graph permissions): **[Getting started](docs/components/setup/getting-started.md)**, also on [cursorrebels.com](https://cursorrebels.com/docs/boost-ui/ui-getting-started)
 
 ## Components
 
@@ -112,7 +114,6 @@ To document a new variant, add a story and run both commands again.
 
 ## Status
 
-- npm package: not published yet.
 - One library, installable as a whole or per component (shadcn-style registry and CLI): planned.
 - Languages: de, en, pl, it, es, fr.
 - License, backend services, SmartForm, SmartTable and Kanban are not part of this library.
