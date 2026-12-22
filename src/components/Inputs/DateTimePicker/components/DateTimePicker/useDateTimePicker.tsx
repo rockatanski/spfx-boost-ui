@@ -7,6 +7,7 @@ import { slot, useControllableState } from '@fluentui/react-utilities'
 import { CalendarLtrFilled, CalendarLtrRegular, DismissRegular, bundleIcon } from '@fluentui/react-icons'
 
 import { isValidDate } from '@/utilities'
+import { INIT_TIME_VALUES } from '@/utilities/Time/contants'
 import { TimeValues } from '@/utilities/Time/types'
 
 import { TimePicker } from '../../../TimePicker/components/TimePicker/TimePicker'
@@ -118,7 +119,7 @@ export const useDateTimePicker = (props: DateTimePickerProps, ref: React.Ref<HTM
         elementType: TimePicker,
     })
     if (timePicker) {
-        timePicker.value = selectedDate ? { hours: selectedDate.getHours(), minutes: selectedDate.getMinutes(), seconds: selectedDate.getSeconds() } : undefined
+        timePicker.value = selectedDate ? { hours: selectedDate.getHours(), minutes: selectedDate.getMinutes(), seconds: selectedDate.getSeconds() } : INIT_TIME_VALUES
         timePicker.disabled = disabled || !selectedDate
         timePicker.onChange = (ev, data) => onTimeChange(ev, data.value)
     }
