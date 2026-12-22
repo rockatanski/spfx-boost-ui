@@ -34,6 +34,18 @@ describe('SpFormatterRenderField', () => {
     expect(html).toContain('<span>a</span><span>b</span>');
   });
 
+  it('returns the position with loopIndex, also in nested loops', () => {
+    const cf = { elmType: 'div', children: [{
+      forEach: 'tag in [$Tags]', elmType: 'p', children: [
+        { elmType: 'span', txtContent: "=loopIndex('tag') + 1 + '. ' + [$tag]" },
+        { forEach: 'other in [$Tags]', elmType: 'a', txtContent: "=loopIndex('tag') + '-' + loopIndex('other')" },
+      ],
+    }] };
+    const html = render(cf, { Tags: ['a', 'b'] });
+    expect(html).toContain('<span>1. a</span><a>0-0</a><a>0-1</a>');
+    expect(html).toContain('<span>2. b</span><a>1-0</a><a>1-1</a>');
+  });
+
   it('blocks unsafe links and drops invalid elements', () => {
     const cf = { elmType: 'div', children: [
       { elmType: 'a', attributes: { href: 'javascript:alert(1)' }, txtContent: 'x' },

@@ -262,6 +262,11 @@ function compileExpr(expr: string): (ctx: SpFormatterContextValue) => any {
       }
       pos++; // skip ')'
       
+      // loopIndex('item') reads the position from the context of the forEach loop
+      if (token === "loopIndex") {
+        return (ctx: SpFormatterContextValue) => ctx[`@loopIndex_${args[0]?.(ctx)}`] ?? 0;
+      }
+
       const fn = spFunctions[token];
 
       if (fn) {

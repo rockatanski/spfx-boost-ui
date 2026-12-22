@@ -111,8 +111,7 @@ export const spFunctions: Record<string, (...args: any[]) => any> = {
   getMonth: (d) => new Date(d).getMonth(), // 0-based as in the SharePoint docs
   getYear: (d) => new Date(d).getFullYear(),
 
-  // Array/Loop Functions
-  loopIndex: (iteratorName, ctx) => ctx?.[`@loopIndex_${iteratorName}`] ?? 0,
+  // Array/Loop Functions: loopIndex needs the context, see evalExpression
   
   // Utility
   getUserImage: (email, size = "S") => {
