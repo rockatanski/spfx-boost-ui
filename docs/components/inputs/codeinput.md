@@ -88,8 +88,8 @@ import { CodeInput } from 'spfx-boost-ui';
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `languageDropdown` | `Slot` |  | Language selector in the header |
 | `clearButton` | `Slot` |  | "Delete" button in the header |
+| `languageDropdown` | `Slot` |  | Language selector in the header |
 | `value` | `string` |  | Code, controlled |
 | `defaultValue` | `string` |  | Code, uncontrolled |
 | `onChange` | `(ev: SyntheticEvent<Element, Event>, data: CodeInputOnChangeData) =...` |  | ev is null for edits in the editor (CodeMirror has no React event) |
@@ -99,6 +99,6 @@ import { CodeInput } from 'spfx-boost-ui';
 | `height` | `string` | `'200px'` | Editor height. |
 | `disabled` | `boolean` |  |  |
 | `readOnly` | `boolean` |  | Read only, without header |
-| `theme` | `"none" \| "dark" \| "light" \| Extension` |  | CodeMirror theme |
+| `theme` | `"none" \| "dark" \| "light" \| Extension` | `light or dark` | CodeMirror theme, follows the Fluent theme when not set |
 
 `*` required. Fluent UI v9 props of the underlying component are passed through.

@@ -46,7 +46,11 @@ const useStyles = makeStyles({
             backgroundColor: tokens.colorBrandBackground2
         },
         [`& .${selectedDaysClassNames.boundaryDay}:not(.fui-CalendarDayGrid__dayOutsideNavigatedMonth)`]: {
-            backgroundColor: tokens.colorBrandBackgroundInvertedSelected
+            // cell and button: the calendar colors its own selected day light with dark text, also in a dark theme
+            '&, & > button': {
+                color: tokens.colorNeutralForeground1,
+                backgroundColor: tokens.colorBrandBackground2Hover
+            }
         },
         '& .fui-CalendarDayGrid__daySingleSelected.fui-CalendarDayGrid__dayOutsideNavigatedMonth': {
             backgroundColor: tokens.colorTransparentBackground

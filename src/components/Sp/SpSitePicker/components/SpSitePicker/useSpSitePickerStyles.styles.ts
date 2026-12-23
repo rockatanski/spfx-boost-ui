@@ -11,7 +11,8 @@ export const spSitePickerClassNames: SlotClassNames<SpSitePickerSlots> = {
 
 const useListStyles = makeStyles({
   list: {
-    maxHeight: '40vh',
+    // in a low iframe (Copilot) only a few pixels would be left
+    maxHeight: 'max(40vh, 240px)',
   },
 })
 

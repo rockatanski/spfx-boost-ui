@@ -9,7 +9,8 @@ export const spListSelectClassNames: SlotClassNames<SpListSelectSlots> = {
 
 const useInnerStyles = makeStyles({
   listbox: {
-    maxHeight: '40vh',
+    // in a low iframe (Copilot) only a few pixels would be left
+    maxHeight: 'max(40vh, 240px)',
   },
   option: {
     wordBreak: 'break-word',

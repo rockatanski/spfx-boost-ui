@@ -4,6 +4,7 @@ import { Button, Dropdown, Option } from '@fluentui/react-components'
 import { getIntrinsicElementProps, slot, useControllableState } from '@fluentui/react-utilities'
 
 
+import { useIsDarkTheme } from '../../../../../services/SpFluentProvider/useIsDarkTheme'
 import { CodeInputLanguage, CodeInputProps, CodeInputState } from './CodeInput.types'
 import boostUiStrings from 'BoostUiStrings'
 
@@ -20,11 +21,14 @@ export const useCodeInput = (props: CodeInputProps, ref: React.Ref<HTMLDivElemen
         height = '200px',
         disabled,
         readOnly,
-        theme,
+        theme: themeProp,
         languageDropdown: _languageDropdown,
         clearButton: _clearButton,
         ...rootProps
     } = props
+
+    const isDarkTheme = useIsDarkTheme()
+    const theme = themeProp ?? (isDarkTheme ? 'dark' : 'light')
 
     const [value, setValue] = useControllableState<string>({ state: controlledValue, defaultState: defaultValue, initialState: '' })
     const [language, setLanguage] = useControllableState<CodeInputLanguage>({ state: controlledLanguage, defaultState: defaultLanguage, initialState: 'json' })

@@ -21,11 +21,11 @@ export const useDigitalClockSectionStyles = makeStyles({
     selected: {
         '&:hover': {
             color: tokens.colorNeutralForeground1,
-            backgroundColor: tokens.colorBrandBackgroundInvertedSelected
+            backgroundColor: tokens.colorBrandBackground2Hover
         },
         justifyContent: 'center',
         color: tokens.colorNeutralForeground1,
-        backgroundColor: tokens.colorBrandBackgroundInvertedSelected,
+        backgroundColor: tokens.colorBrandBackground2Hover,
         borderRadius: tokens.borderRadiusSmall
     },
     divider: {

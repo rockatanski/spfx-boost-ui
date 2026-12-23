@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, Field, Input, makeStyles, tokens } from '@fluentui/react-components';
 import { SpFluentProvider, sharePointToFluentV9Theme } from '../src/services';
 import { SpPeoplePicker } from '../src/components/Sp/SpPeoplePicker';
+import { DateTimePicker } from '../src/components/Inputs/DateTimePicker';
+import { SpFilePicker } from '../src/components/Sp/SpFilePicker';
+import { SpListSelect } from '../src/components/Sp/SpListSelect';
 import { Variants } from './_helpers';
 
 const useStyles = makeStyles({
@@ -77,6 +80,43 @@ export const SiteTheme: Story = {
 
 <SpFluentProvider id={this.instanceId} theme={this._fluentTheme}>
   <MyWebPart />
+</SpFluentProvider>`,
+      },
+    },
+  },
+};
+
+const InlineSample = () => {
+  const [openedLink, setOpenedLink] = React.useState('');
+  return (
+    <SpFluentProvider id="copilot" fitPopups openLink={setOpenedLink}>
+      <div style={{ display: 'grid', gap: 12, width: 360 }}>
+        <Field label="Start"><DateTimePicker /></Field>
+        <Field label="Project lead"><SpPeoplePicker placeholder="Search people" /></Field>
+        <Field label="List"><SpListSelect /></Field>
+        <Field label="Contract"><SpFilePicker defaultValue="https://contoso.sharepoint.com/sites/projects/Shared Documents/Contract.docx" /></Field>
+        <div aria-live="polite">{openedLink && `openLink: ${openedLink}`}</div>
+      </div>
+    </SpFluentProvider>
+  );
+};
+
+export const CopilotUxComponent: Story = {
+  name: 'Copilot UX component',
+  render: () => <InlineSample />,
+  parameters: {
+    docs: {
+      description: { story: 'Copilot shows the component in an iframe that is as high as its content. `fitPopups` makes room for open popups, `openLink` hands links to Copilot.' },
+      source: {
+        code: `<SpFluentProvider
+  id={this.context.instanceId}
+  isDarkTheme={this.hostContext.theme === 'dark'}
+  fitPopups={this.hostContext.displayMode !== 'fullscreen'}
+  openLink={(url) => void this.context.copilotBridge.openLinkAsync(url)}
+>
+  <SpContextProvider context={this.context} web={siteUrl}>
+    <ProjectForm />
+  </SpContextProvider>
 </SpFluentProvider>`,
       },
     },

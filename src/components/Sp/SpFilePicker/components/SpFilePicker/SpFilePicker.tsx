@@ -8,6 +8,8 @@ import { DismissRegular, FolderOpenRegular } from '@fluentui/react-icons'
 
 import boostUiStrings from 'BoostUiStrings'
 
+import { useOpenLink } from '@/services'
+
 import { FileIcon } from '../../../../Display/FileIcon'
 import { SpFilePickerDialog } from '../SpFilePickerDialog/SpFilePickerDialog'
 import { getSpFileFromUrl, getSpFilePickerLocationLinks, getSpFileViewerUrl } from '../../utils/spFilePickerLocation'
@@ -25,6 +27,7 @@ export const SpFilePicker: ForwardRefComponent<SpFilePickerProps> = React.forwar
   const state = useSpFilePicker(props, ref as React.Ref<HTMLDivElement>)
   useSpFilePickerStyles(state)
   const classes = useSpFilePickerInnerStyles()
+  const openLink = useOpenLink()
   assertSlots<SpFilePickerSlots>(state)
 
   const { value, file, disabled, canChange } = state
@@ -37,7 +40,7 @@ export const SpFilePicker: ForwardRefComponent<SpFilePickerProps> = React.forwar
           className={mergeClasses(classes.tag, disabled && classes.tagDisabled)}
           title={value}
           // click on the tag opens the file
-          onClick={() => !disabled && window.open(getSpFileViewerUrl(value), '_blank', 'noopener,noreferrer')}
+          onClick={() => !disabled && openLink(getSpFileViewerUrl(value))}
         >
           {state.resolving
             ? <Spinner size="extra-tiny" />

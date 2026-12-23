@@ -11,7 +11,8 @@ export const spTaxonomyPickerClassNames: SlotClassNames<SpTaxonomyPickerSlots> =
 
 const useStyles = makeStyles({
   list: {
-    maxHeight: '50vh',
+    // in a low iframe (Copilot) only a few pixels would be left
+    maxHeight: 'max(50vh, 240px)',
   },
 })
 

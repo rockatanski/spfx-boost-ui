@@ -1,8 +1,13 @@
+import { BaseComponentContext } from '@microsoft/sp-component-base';
 import { WebPartContext } from '@microsoft/sp-webpart-base'
 import { SpUserType } from '@/utilities'
 import { FormCustomizerContext, ListViewCommandSetContext } from '@microsoft/sp-listview-extensibility';
 
-export type SpWebContext = WebPartContext | ListViewCommandSetContext | FormCustomizerContext;
+/**
+ * Context of any SPFx component: web part, extension, form customizer, Copilot UX component
+ * (`BaseComponentContext` is the base class of all of them).
+ */
+export type SpWebContext = WebPartContext | ListViewCommandSetContext | FormCustomizerContext | BaseComponentContext;
 
 export interface SPContextProps {
     context: SpWebContext;
