@@ -2167,7 +2167,7 @@ import { CodeInput } from 'spfx-boost-ui';
 | `height` | `string` | `'200px'` | Editor height. |
 | `disabled` | `boolean` |  |  |
 | `readOnly` | `boolean` |  | Read only, without header |
-| `theme` | `"none" \| "dark" \| "light" \| Extension` |  | CodeMirror theme |
+| `theme` | `"none" \| "dark" \| "light" \| Extension` | `light or dark` | CodeMirror theme, follows the Fluent theme when not set |
 
 `*` required. Fluent UI v9 props of the underlying component are passed through.
 
@@ -5644,15 +5644,34 @@ protected onThemeChanged(theme: IReadonlyTheme): void {
 </SpFluentProvider>
 ```
 
+### Copilot UX component
+
+Copilot shows the component in an iframe that is as high as its content. `fitPopups` makes room for open popups, `openLink` hands links to Copilot.
+
+```tsx
+<SpFluentProvider
+  id={this.context.instanceId}
+  isDarkTheme={this.hostContext.theme === 'dark'}
+  fitPopups={this.hostContext.displayMode !== 'fullscreen'}
+  openLink={(url) => void this.context.copilotBridge.openLinkAsync(url)}
+>
+  <SpContextProvider context={this.context} web={siteUrl}>
+    <ProjectForm />
+  </SpContextProvider>
+</SpFluentProvider>
+```
+
 ## Props
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | `string` |  |  |
-| `isDarkTheme` | `boolean` |  |  |
+| `id` | `string` |  | Prefix for generated ids, e.g. `this.instanceId` |
+| `isDarkTheme` | `boolean` |  | `webDarkTheme` instead of `webLightTheme` when no `theme` is given |
 | `style` | `CSSProperties` |  |  |
 | `className` | `string` |  |  |
-| `theme` | `Partial<Theme>` |  |  |
+| `theme` | `Partial<Theme>` |  | Own Fluent v9 theme, e.g. from `sharePointToFluentV9Theme` |
+| `openLink` | `OpenLinkFunction` |  | Opens every link inside of the provider, instead of a new browser tab. For hosts that block popups or show the component in an iframe, e.g. Copilot UX components: `openLink={(url) => this.context.copilotBridge.openLinkAsync(url)}` |
+| `fitPopups` | `boolean` | `false` | Makes the page higher while a popup is open that would not fit (calendar, suggestions, dialog). For iframes that are as high as their content, e.g. Copilot UX components in inline mode. |
 
 `*` required. Fluent UI v9 props of the underlying component are passed through.
 
