@@ -34,6 +34,10 @@ export const useAnglePicker = (props: AnglePickerProps, ref: React.Ref<HTMLDivEl
     const [value, setValue] = useControllableState<number>({ state: controlledValue, defaultState: defaultValue, initialState: 0 })
     const { targetDocument } = useFluent()
     const dialRef = React.useRef<HTMLDivElement>(null)
+    /** pointer (finger) that drags the thumb, others are ignored */
+    const pointerIdRef = React.useRef<number>()
+    /** text of the input while typing, so it can be emptied */
+    const [draft, setDraft] = React.useState<string>()
 
     const change = (ev: React.SyntheticEvent | Event, next: number) => {
         if (next === value) return
@@ -42,6 +46,7 @@ export const useAnglePicker = (props: AnglePickerProps, ref: React.Ref<HTMLDivEl
     }
 
     const onPointerMove = useEventCallback((ev: PointerEvent) => {
+        if (ev.pointerId !== pointerIdRef.current) return
         ev.preventDefault()
         const rect = dialRef.current?.getBoundingClientRect()
         if (!rect) return
@@ -49,18 +54,30 @@ export const useAnglePicker = (props: AnglePickerProps, ref: React.Ref<HTMLDivEl
         change(ev, clamp(Math.round(deg / step) * step, 0, 359))
     })
 
-    const onPointerUp = useEventCallback(() => {
+    const stopDragging = React.useCallback(() => {
+        pointerIdRef.current = undefined
         targetDocument?.removeEventListener('pointermove', onPointerMove)
         targetDocument?.removeEventListener('pointerup', onPointerUp)
+        targetDocument?.removeEventListener('pointercancel', onPointerUp)
+    }, [targetDocument])
+
+    // pointercancel: the browser took over the touch (e.g. a system gesture), there is no pointerup then
+    const onPointerUp = useEventCallback((ev: PointerEvent) => {
+        if (ev.pointerId === pointerIdRef.current) stopDragging()
     })
+
+    React.useEffect(() => stopDragging, [stopDragging])
 
     const onDialPointerDown = (ev: React.PointerEvent<HTMLDivElement>) => {
         ev.stopPropagation()
         ev.preventDefault()
-        if (disabled) return
+        if (disabled || pointerIdRef.current !== undefined) return
+        pointerIdRef.current = ev.pointerId
+        setDraft(undefined)
         onPointerMove(ev.nativeEvent)
         targetDocument?.addEventListener('pointermove', onPointerMove)
         targetDocument?.addEventListener('pointerup', onPointerUp)
+        targetDocument?.addEventListener('pointercancel', onPointerUp)
     }
 
     const onDialKeyDown = (ev: React.KeyboardEvent<HTMLDivElement>) => {
@@ -101,14 +118,17 @@ export const useAnglePicker = (props: AnglePickerProps, ref: React.Ref<HTMLDivEl
     const input = slot.optional(props.input, {
         renderByDefault: showInput,
         defaultProps: {
-            value: `${Math.round(value)}`,
+            value: draft ?? `${Math.round(value)}`,
+            inputMode: 'numeric',
             contentAfter: '°',
             disabled,
             'aria-label': boostUiStrings.AnglePicker.angleInDegrees,
             onChange: (ev: React.ChangeEvent<HTMLInputElement>, data: { value: string }) => {
                 const parsed = parseInt(data.value)
+                setDraft(data.value.trim() === '' ? '' : undefined)
                 if (!isNaN(parsed)) change(ev, clamp(parsed, 0, 359))
             },
+            onBlur: () => setDraft(undefined),
         },
         elementType: Input,
     })
