@@ -31,7 +31,10 @@ export type CodeInputProps = Omit<ComponentProps<Partial<CodeInputSlots>>, 'valu
     disabled?: boolean;
     /** Read only, without header */
     readOnly?: boolean;
-    /** CodeMirror theme */
+    /**
+     * CodeMirror theme, follows the Fluent theme when not set
+     * @default light or dark
+     */
     theme?: ReactCodeMirrorProps['theme'];
 }
 

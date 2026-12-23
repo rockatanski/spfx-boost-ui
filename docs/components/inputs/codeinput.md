@@ -88,8 +88,8 @@ import { CodeInput } from 'spfx-boost-ui';
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `languageDropdown` | `Slot` |  | Language selector in the header |
 | `clearButton` | `Slot` |  | "Delete" button in the header |
+| `languageDropdown` | `Slot` |  | Language selector in the header |
 | `value` | `string` |  | Code, controlled |
 | `defaultValue` | `string` |  | Code, uncontrolled |
 | `onChange` | `(ev: SyntheticEvent<Element, Event>, data: CodeInputOnChangeData) =...` |  | ev is null for edits in the editor (CodeMirror has no React event) |

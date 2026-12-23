@@ -36,7 +36,7 @@ It works the same in list view command sets and form customizers (`ListViewComma
 
 | Name | Type | Description |
 |---|---|---|
-| `context` | `WebPartContext \| ListViewCommandSetContext \| FormCustomizerContext` | SPFx context (`this.context`) |
+| `context` | `BaseComponentContext` | SPFx context (`this.context`) of a web part, form customizer, command set or Copilot UX component |
 | `web` | `string` | Absolute url of the web the components read from. Usually `context.pageContext.web.absoluteUrl` |
 | `getUserGroups` | `boolean` | Also load the SharePoint groups of the current user (`web.userGroups`). Default `false` |
 | `getJoinedTeamsIds` | `boolean` | Also load the ids of the user's teams (`web.joinedTeamsId`). Default `false` |

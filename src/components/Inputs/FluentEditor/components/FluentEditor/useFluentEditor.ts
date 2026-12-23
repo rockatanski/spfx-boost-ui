@@ -17,6 +17,8 @@ import {
   EditPlugin,
 } from 'roosterjs-content-model-plugins'
 
+import { useOpenLink } from '@/services'
+
 import { FluentEditorProps, FluentEditorState, FontSizeOption } from './FluentEditor.types'
 
 const EMPTY_VALUES = ['<br>', '<div><br></div>']
@@ -58,6 +60,11 @@ export const useFluentEditor = (props: FluentEditorProps, ref: React.Ref<HTMLDiv
   const lastValue = React.useRef<string | undefined>(value)
 
   const editor = React.useRef<IEditor | null>(null)
+
+  // the editor is created once, so its plugins read the latest function from a ref
+  const openLink = useOpenLink()
+  const openLinkRef = React.useRef(openLink)
+  openLinkRef.current = openLink
   const editorDiv = React.useRef<HTMLDivElement>(null)
   const ribbonRef = React.useRef<HTMLDivElement>(null)
   const [hasFocus, setHasFocus] = React.useState(false)
@@ -103,11 +110,7 @@ export const useFluentEditor = (props: FluentEditorProps, ref: React.Ref<HTMLDiv
         },
         '_blank',
         (anchor: HTMLAnchorElement) => {
-          if (anchor.href.startsWith('mailto:')) {
-            window.location.href = anchor.href
-          } else {
-            window.open(anchor.href, '_blank')
-          }
+          openLinkRef.current(anchor.href)
           return true
         }
       ),

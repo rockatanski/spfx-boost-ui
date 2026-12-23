@@ -1,4 +1,8 @@
 import React from "react"
+import { tokens } from "@fluentui/react-components"
+
+const cell: React.CSSProperties = { padding: "8px", border: `1px solid ${tokens.colorNeutralStroke2}` }
+const shadedCell: React.CSSProperties = { ...cell, backgroundColor: tokens.colorNeutralBackground3 }
 
 export function EditorShortcutDoc() {
   return (
@@ -14,66 +18,66 @@ export function EditorShortcutDoc() {
       <table style={{ borderCollapse: "collapse", width: "100%" }}>
         <thead>
           <tr>
-            <th style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}>Shortcut</th>
-            <th style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}>Description</th>
+            <th style={shadedCell}>Shortcut</th>
+            <th style={shadedCell}>Description</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + B</code></td>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}>Bold text</td>
+            <td style={cell}><code>Ctrl + B</code></td>
+            <td style={cell}>Bold text</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + I</code></td>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}>Italic text</td>
+            <td style={shadedCell}><code>Ctrl + I</code></td>
+            <td style={shadedCell}>Italic text</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + U</code></td>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}>Underline text</td>
+            <td style={cell}><code>Ctrl + U</code></td>
+            <td style={cell}>Underline text</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + Space</code></td>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}>Clear format</td>
+            <td style={shadedCell}><code>Ctrl + Space</code></td>
+            <td style={shadedCell}>Clear format</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + Z</code></td>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}>Undo</td>
+            <td style={cell}><code>Ctrl + Z</code></td>
+            <td style={cell}>Undo</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + Y</code></td>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}>Undo</td>
+            <td style={shadedCell}><code>Ctrl + Y</code></td>
+            <td style={shadedCell}>Undo</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + Shift + Z</code></td>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}>Redo (Windows)</td>
+            <td style={cell}><code>Ctrl + Shift + Z</code></td>
+            <td style={cell}>Redo (Windows)</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}><code>Command + Shift + Z</code></td>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}>Redo (MacOS)</td>
+            <td style={shadedCell}><code>Command + Shift + Z</code></td>
+            <td style={shadedCell}>Redo (MacOS)</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + . (dot)</code></td>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}>Bullet list</td>
+            <td style={cell}><code>Ctrl + . (dot)</code></td>
+            <td style={cell}>Bullet list</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + / (slash)</code></td>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}>Numbering list</td>
+            <td style={shadedCell}><code>Ctrl + / (slash)</code></td>
+            <td style={shadedCell}>Numbering list</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + Shift + &gt;</code></td>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}>Increase font size</td>
+            <td style={cell}><code>Ctrl + Shift + &gt;</code></td>
+            <td style={cell}>Increase font size</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + Shift + &lt;</code></td>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}>Decrease font size</td>
+            <td style={shadedCell}><code>Ctrl + Shift + &lt;</code></td>
+            <td style={shadedCell}>Decrease font size</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + ]</code></td>
-            <td style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ddd" }}>Indent list</td>
+            <td style={cell}><code>Ctrl + ]</code></td>
+            <td style={cell}>Indent list</td>
           </tr>
           <tr>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}><code>Ctrl + [</code></td>
-            <td style={{ backgroundColor: "#f2f2f2", padding: "8px", border: "1px solid #ddd" }}>Outdent list</td>
+            <td style={shadedCell}><code>Ctrl + [</code></td>
+            <td style={shadedCell}>Outdent list</td>
           </tr>
         </tbody>
       </table>
