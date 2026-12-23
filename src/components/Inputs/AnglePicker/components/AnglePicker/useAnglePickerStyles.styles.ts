@@ -22,6 +22,9 @@ const useStyles = makeStyles({
         cursor: "pointer",
         userSelect: "none",
         outline: "none",
+        // touch: dragging turns the thumb instead of scrolling the page
+        touchAction: "none",
+        WebkitTapHighlightColor: "transparent",
     },
     tick: {
         position: "absolute",
@@ -97,6 +100,7 @@ const useStyles = makeStyles({
     },
     dialDisabled: {
         cursor: "default",
+        touchAction: "auto",
     },
     input: {
         maxWidth: "56px",
