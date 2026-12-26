@@ -30,7 +30,9 @@ export function evaluate(val: any, ctx: SpFormatterContextValue): any {
 
   // Operator-Object Syntax: { "operator": "+", "operands": [...] }
   if (typeof val === "object" && val.operator) {
-    const result = evalOperator(val.operator, val.operands.map((o: any) => evaluate(o, ctx)), ctx);
+    // number literals stay numbers: { "operator": "+", "operands": ["[$Count]", 1] } adds instead of concatenating
+    const operands = val.operands.map((o: any) => typeof o === "number" ? o : evaluate(o, ctx));
+    const result = evalOperator(val.operator, operands, ctx);
     return sanitizeResult(result);
   }
 

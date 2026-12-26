@@ -30,6 +30,16 @@ export function toNumber(value: any): number {
   return 0;
 }
 
+/**
+ * Date(): one value (text, number or date, e.g. Date('12/26/1981')) like SharePoint, or year, month (1-12), day, ...
+ * An empty value stays empty instead of "Invalid Date".
+ */
+export function createDate(value: any, month?: number, day = 1, hours = 0, minutes = 0, seconds = 0): Date | "" {
+  if (value == null || value === "") return "";
+  if (month == null) return new Date(value);
+  return new Date(value, month - 1, day, hours, minutes, seconds);
+}
+
 export const spFunctions: Record<string, (...args: any[]) => any> = {
   // Conditional - return "" for undefined false branch (SharePoint behavior)
   if: (cond, t, f) => cond ? (t ?? "") : (f ?? ""),
@@ -99,7 +109,7 @@ export const spFunctions: Record<string, (...args: any[]) => any> = {
   mod: (a, b) => (a ?? 0) % (b ?? 1),
 
   // Date Functions
-  Date: (y, m, d, h = 0, min = 0, s = 0) => new Date(y, m - 1, d, h, min, s),
+  Date: createDate,
   toDate: (v) => v ? new Date(v) : null,
   toDateString: (d) => d ? new Date(d).toDateString() : "", // "Wed Aug 03 2022" format
   toLocaleString: (d) => d ? new Date(d).toLocaleString() : "",

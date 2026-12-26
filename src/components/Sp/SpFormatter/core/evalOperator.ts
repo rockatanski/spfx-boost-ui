@@ -1,5 +1,5 @@
 import { SpFormatterContextValue } from "./types";
-import { spFunctions } from "./spFunctions";
+import { createDate, spFunctions } from "./spFunctions";
 import { addDateValues, compareValues } from "./dateValues";
 
 // SharePoint treats null/undefined as equal to empty string
@@ -57,7 +57,7 @@ const operators: Record<string, (vals: any[], ctx?: SpFormatterContextValue) => 
   },
 
   // Date creation
-  "Date()": (vals) => new Date(vals[0], (vals[1] ?? 1) - 1, vals[2] ?? 1, vals[3] ?? 0, vals[4] ?? 0),
+  "Date()": (vals) => createDate(vals[0], vals[1], vals[2], vals[3], vals[4]),
   "toDate()": (vals) => new Date(vals[0]),
   "toDateString()": (vals) => vals[0] ? new Date(vals[0]).toDateString() : "",
   "toLocaleString()": (vals) => vals[0] ? new Date(vals[0]).toLocaleString() : "",
@@ -103,7 +103,7 @@ const operators: Record<string, (vals: any[], ctx?: SpFormatterContextValue) => 
   "trim": (vals) => safeString(vals[0]).trim(),
 
   // Date operations
-  "addDays": (vals) => { const d = new Date(vals[0]); d.setDate(d.getDate() + vals[1]); return d; },
+  "addDays": (vals) => { const d = new Date(vals[0]); d.setDate(d.getDate() + Number(vals[1])); return d; },
   "addMinutes": (vals) => new Date(new Date(vals[0]).getTime() + vals[1] * 60000),
   "getDate": (vals) => new Date(vals[0]).getDate(),
   "getMonth": (vals) => new Date(vals[0]).getMonth(),
