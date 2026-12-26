@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { evaluate, isSafeFormatterUrl, SpFormatterContextValue, evalOperator, getObjectDisplayText } from '../src/components/Sp/SpFormatter/core';
 
@@ -57,6 +58,26 @@ describe('expressions', () => {
     const ctx = baseCtx({ now, row: { Due: '2026-12-18T10:00:00Z' } });
     expect(evaluate('=[$Due] < @now', ctx)).toBe(true);
     expect(evaluate('=@now + 86400000', ctx)).toBe(now.getTime() + 86400000);
+  });
+
+  it('Date() converts a text, also in the operator syntax', () => {
+    const ctx = baseCtx({ row: { Due: '' } });
+    expect(evaluate("=getMonth(Date('12/26/1981'))", ctx)).toBe(11);
+    expect(evaluate("=getDate(addDays(Date('11/14/2021'), 3))", ctx)).toBe(17);
+    expect(evaluate({ operator: 'getYear', operands: [{ operator: 'Date()', operands: ['12/26/1981'] }] }, ctx)).toBe(1981);
+    expect(evaluate('=getMonth(Date(2026, 3, 5))', ctx)).toBe(2);
+    expect(evaluate('=toLocaleDateString(Date([$Due]))', ctx)).toBe('');
+  });
+
+  it('keeps number literals in operands', () => {
+    const ctx = baseCtx({ row: { A: 5 }, rowSchema: { A: 'Number' } });
+    expect(evaluate({ operator: '+', operands: ['[$A]', 1] }, ctx)).toBe(6);
+    expect(evaluate({ operator: 'getDate', operands: [{ operator: 'addDays', operands: ['2026-03-05T12:00:00', 1] }] }, ctx)).toBe(6);
+  });
+
+  it('the first class of the formatter styles works (no BOM)', () => {
+    const css = readFileSync(new URL('../src/components/Sp/SpFormatter/styles/sp-formatter.css', import.meta.url), 'utf8');
+    expect(css).not.toContain('\uFEFF');
   });
 
   it('returns array values for multi-value fields (forEach / length)', () => {
