@@ -190,7 +190,9 @@ export function formatterRenderer(cf: any, ctx: SpFormatterReactContextValue, ke
 
   if (cf.txtContent != null) {
     if (cf.txtContent === "@currentField") {
-      children = resolveCurrentField(ctx, undefined, true);
+      const current = resolveCurrentField(ctx, undefined, true);
+      // React can't render an object, e.g. a person without a type in the row schema
+      children = current !== null && typeof current === 'object' && !React.isValidElement(current) ? getObjectDisplayText(current) : current;
     } else {
       const evaluated = evaluate(cf.txtContent, ctx);
       // Handle null/undefined

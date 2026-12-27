@@ -84,7 +84,8 @@ export type FormatterCustomCardProps = {
   directionalHint?: 
     | 'topCenter' | 'topAutoEdge' | 'topLeftEdge' | 'topRightEdge'
     | 'bottomCenter' | 'bottomAutoEdge' | 'bottomLeftEdge' | 'bottomRightEdge'
-    | 'leftCenter' | 'rightCenter';
+    | 'leftCenter' | 'leftTopEdge' | 'leftBottomEdge'
+    | 'rightCenter' | 'rightTopEdge' | 'rightBottomEdge';
   isBeakVisible?: boolean;
   beakStyle?: Record<string, string>;
   formatter: FieldFormatter; // JSON of the card content

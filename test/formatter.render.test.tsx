@@ -47,6 +47,16 @@ describe('SpFormatterRenderField', () => {
     expect(html).toContain('<span>2. b</span><a>1-0</a><a>1-1</a>');
   });
 
+  it('shows the text of an object in the current field', () => {
+    const html = render({ elmType: 'span', txtContent: '@currentField' }, { Status: [{ id: 1, title: 'Anna', email: 'a@x' }] });
+    expect(html).toContain('Anna');
+  });
+
+  it('accepts a single value for appendTo and removeFrom', () => {
+    const cf = { elmType: 'span', txtContent: "=join(appendTo([$Status], 'b'), ',') + '|' + length(removeFrom([$Status], 'a'))" };
+    expect(render(cf, { Status: 'a' })).toContain('a,b|0');
+  });
+
   it('blocks unsafe links and drops invalid elements', () => {
     const cf = { elmType: 'div', children: [
       { elmType: 'a', attributes: { href: 'javascript:alert(1)' }, txtContent: 'x' },

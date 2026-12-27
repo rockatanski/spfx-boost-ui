@@ -1,6 +1,7 @@
 import { SpFormatterContextValue } from "./types";
 import { createDate, spFunctions } from "./spFunctions";
 import { addDateValues, compareValues } from "./dateValues";
+import { toList } from "./displayText";
 
 // SharePoint treats null/undefined as equal to empty string
 const isEmptyValue = (v: any) => v === null || v === undefined || v === '';
@@ -111,8 +112,8 @@ const operators: Record<string, (vals: any[], ctx?: SpFormatterContextValue) => 
 
   // Loop/Array
   "loopIndex": (vals, ctx) => ctx?.[`@loopIndex_${vals[0]}`] ?? 0,
-  "appendTo": (vals) => [...(vals[0] || []), vals[1]],
-  "removeFrom": (vals) => (vals[0] || []).filter((item: any) => item !== vals[1]),
+  "appendTo": (vals) => [...toList(vals[0]), vals[1]],
+  "removeFrom": (vals) => toList(vals[0]).filter((item: any) => item !== vals[1]),
 
   // Utility
   "getUserImage": (vals) => {

@@ -1,3 +1,5 @@
+import { toList } from "./displayText";
+
 // ========== All official SharePoint formatter functions ==========
 
 export function toNumber(value: any): number {
@@ -136,6 +138,6 @@ export const spFunctions: Record<string, (...args: any[]) => any> = {
     if (typeof field === "string") return field;
     return field.serverRelativeUrl || field.Url || "";
   },
-  appendTo: (arr, val) => [...(arr || []), val],
-  removeFrom: (arr, val) => (arr || []).filter((item: any) => item !== val),
+  appendTo: (arr, val) => [...toList(arr), val],
+  removeFrom: (arr, val) => toList(arr).filter((item: any) => item !== val),
 };

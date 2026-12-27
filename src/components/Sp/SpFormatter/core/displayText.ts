@@ -1,3 +1,6 @@
+/** Lists for appendTo and removeFrom, a single value (e.g. a column with one person) is a list with one entry */
+export const toList = (value: any): any[] => Array.isArray(value) ? value : value == null || value === '' ? [] : [value];
+
 // ========== Display text of object values ==========
 // taxonomy { Label, TermID }, lookup { lookupId, lookupValue }, person { title, email }, url { Url, Description }
 export function getObjectDisplayText(value: any): string {
