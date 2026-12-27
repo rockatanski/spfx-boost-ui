@@ -1,5 +1,7 @@
 import * as React from "react";
 
+import { getIconClassName } from "@fluentui/style-utilities";
+
 import {
   evaluate,
   getFieldReference,
@@ -23,9 +25,12 @@ import { SpFormatterReactContextValue } from "./SpFormatterContext";
 const mergeClasses = (...classes: (string | undefined | null | false)[]): string =>
   classes.filter(Boolean).join(" ");
 
-/** Fabric / Fluent v8 icon font classes (loaded by SPFx via sp-office-ui-fabric-core) */
+/**
+ * Classes of the Fabric icon font. SharePoint registers its icons for all copies of @fluentui/style-utilities
+ * on the page, the global classes ms-Icon--<name> are often missing there.
+ */
 export const defaultIconClassName = (iconName: string): string =>
-  iconName ? `ms-Icon ms-Icon--${iconName}` : "";
+  iconName ? mergeClasses(`ms-Icon ms-Icon--${iconName}`, getIconClassName(String(iconName))) : "";
 
 export function formatterRenderer(cf: any, ctx: SpFormatterReactContextValue, key?: number | string, rootClassName?: string): React.ReactElement | null {
   if (!cf) return null;

@@ -31,7 +31,8 @@ export function evaluate(val: any, ctx: SpFormatterContextValue): any {
   // Operator-Object Syntax: { "operator": "+", "operands": [...] }
   if (typeof val === "object" && val.operator) {
     // number literals stay numbers: { "operator": "+", "operands": ["[$Count]", 1] } adds instead of concatenating
-    const operands = val.operands.map((o: any) => typeof o === "number" ? o : evaluate(o, ctx));
+    // boolean literals stay booleans: { "operator": "==", "operands": ["[$Done]", true] } compares with the value of a Yes/No column
+    const operands = val.operands.map((o: any) => typeof o === "number" || typeof o === "boolean" ? o : evaluate(o, ctx));
     const result = evalOperator(val.operator, operands, ctx);
     return sanitizeResult(result);
   }

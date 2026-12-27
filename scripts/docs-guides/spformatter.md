@@ -85,7 +85,7 @@ The provider keeps its context stable even when you pass inline callbacks, so th
 | `onAction(data, row, rowIndex)` | Called for `customRowAction` and for saved inline edits (see Actions) |
 | `onEditFieldRenderer(fieldName, row, rowSchema, rowIndex, updateValue)` | Editor control for `inlineEditField`. Without it, inline edit is off |
 | `renderPersonaCard(userId)` | Profile card for `defaultHoverField`, e.g. `<GraphPersonaCard userId={userId} />` |
-| `getIconClassName(name)` | Icon classes for `iconName` (default: Fabric icon font `ms-Icon ms-Icon--Name`) |
+| `getIconClassName(name)` | Icon classes for `iconName` (default: the Fabric icon font SharePoint registers on the page, plus the classes `ms-Icon ms-Icon--Name`. Outside of SharePoint call `initializeIcons()` of `@fluentui/font-icons-mdl2` once) |
 | `strings` | Texts the renderer creates itself: `displayValue` of Yes/No columns. Default: `BoostUiStrings` in the site language (de, en, pl, it, es, fr). Set e.g. `{ yes: 'Done', no: 'Open' }` to override |
 
 

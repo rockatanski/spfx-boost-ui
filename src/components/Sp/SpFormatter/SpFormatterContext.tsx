@@ -4,7 +4,7 @@ import { getSpFormatterStrings, useSpFormatterEnvironment } from './useSpFormatt
 
 /** Context of the React renderer: the core context plus React-only extension points */
 export type SpFormatterReactContextValue = SpFormatterContextValue & {
-  /** Class name for "iconName" attributes. Default: Fabric icon font classes "ms-Icon ms-Icon--<name>" */
+  /** Class name for "iconName" attributes. Default: Fabric icon font of the page, plus "ms-Icon ms-Icon--<name>" */
   getIconClassName?: (iconName: string) => string;
   /** Profile card for "defaultHoverField" (e.g. a Microsoft Graph persona card). No card if not set. */
   renderPersonaCard?: (userId: string) => React.ReactNode;

@@ -23,6 +23,19 @@ describe('expressions', () => {
     expect(evaluate('=-[$Price] + 4', ctx)).toBe(-6);
   });
 
+  it('compares Yes/No columns with boolean operands', () => {
+    const isValue = (Done: boolean, operand: boolean): any =>
+      evaluate({ operator: '==', operands: ['[$Done]', operand] }, baseCtx({ row: { Done }, rowSchema: { Done: 'Boolean' } }));
+    expect([isValue(true, true), isValue(false, false), isValue(true, false), isValue(false, true)]).toEqual([true, true, false, false]);
+    expect(evaluate({ operator: '?', operands: [false, 'a', 'b'] }, baseCtx())).toBe('b');
+  });
+
+  it('reads a single lookup from an array', () => {
+    const ctx = baseCtx({ row: { City: [{ lookupId: 7, lookupValue: 'Berlin' }], Empty: [] }, rowSchema: { City: 'Lookup', Empty: 'Lookup' } });
+    expect(evaluate('=[$City.lookupValue] + [$City.lookupId]', ctx)).toBe('Berlin7');
+    expect(evaluate("=[$Empty.lookupValue] == ''", ctx)).toBe(true);
+  });
+
   it('treats empty values like SharePoint', () => {
     const ctx = baseCtx({ row: { Title: '' } });
     expect(evaluate("=[$Title] == ''", ctx)).toBe(true);
