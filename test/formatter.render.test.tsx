@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { getIconClassName, registerIcons } from '@fluentui/style-utilities';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
@@ -54,6 +55,13 @@ describe('SpFormatterRenderField', () => {
     const html = render(cf, { Status: 'x' });
     expect(html).not.toContain('javascript:');
     expect(html).not.toContain('<script');
+  });
+
+  it('uses the icon font registered on the page', () => {
+    registerIcons({ fontFace: { fontFamily: 'TestIcons' }, icons: { TestFlag: 'F' } });
+    const html = render({ elmType: 'span', attributes: { iconName: 'TestFlag' } }, {});
+    expect(getIconClassName('TestFlag')).not.toBe('');
+    expect(html).toContain(`ms-Icon ms-Icon--TestFlag ${getIconClassName('TestFlag')}`);
   });
 
   it('applies styles and custom icon resolver', () => {

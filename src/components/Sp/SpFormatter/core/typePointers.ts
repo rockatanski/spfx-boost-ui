@@ -29,7 +29,11 @@ export const DEFAULT_TYPE_POINTERS: Record<string, TypePointerFn> = {
   },
 
   // Lookup fields
-  'Lookup': (value, sub, ctx) => sub ? value?.[sub] : value?.lookupValue,
+  'Lookup': (value, sub, ctx) => {
+    // renderListDataAsStream returns an array for a single lookup, too
+    const lookup = Array.isArray(value) ? value[0] : value;
+    return sub ? lookup?.[sub] : lookup?.lookupValue;
+  },
   'LookupMulti': (value, sub, ctx) => {
     if (!Array.isArray(value)) return sub ? value?.[sub] : value?.lookupValue;
     // Without subProperty: return the raw array (for forEach / length), otherwise e.g. lookupId would be lost
