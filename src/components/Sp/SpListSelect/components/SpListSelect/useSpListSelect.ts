@@ -7,7 +7,7 @@ import { useSpComponentContext } from '@/services'
 import '@pnp/sp/lists'
 
 import { useSpSelect } from '../../../SpPickers/utils/useSpSelect'
-import { ListSelectOption, SpListSelectProps, SpListSelectState } from './SpListSelect.types'
+import { ListSelectOption, SpListInfo, SpListSelectProps, SpListSelectState } from './SpListSelect.types'
 
 const applicationListFilter = "Title ne 'DO_NOT_DELETE_SPLIST_SITECOLLECTION_AGGREGATED_CONTENTTYPES' and startswith(Title,'ConnectionsConfiguration') eq false"
 
@@ -23,11 +23,11 @@ export const useSpListSelect = (props: SpListSelectProps, ref: React.Ref<HTMLInp
     const lists = await spfi(web).using(SPFx(spContext.context)).web.lists
       .expand('RootFolder', 'ParentWeb')
       .select('Id', 'Title', 'RootFolder/ServerRelativeUrl', 'ParentWeb/ServerRelativeUrl', 'BaseTemplate', 'BaseType', 'Hidden', ...select)
-      .filter(filter ? filter + ' and ' + applicationListFilter : applicationListFilter)()
+      .filter(filter ? filter + ' and ' + applicationListFilter : applicationListFilter)<SpListInfo[]>()
 
     return (customFilter ? lists.filter(customFilter) : lists).map(item => {
-      const parentUrl: string = (item as any).ParentWeb.ServerRelativeUrl // eslint-disable-line @typescript-eslint/no-explicit-any
-      const listUrl: string = item.RootFolder.ServerRelativeUrl
+      const parentUrl = item.ParentWeb.ServerRelativeUrl
+      const listUrl = item.RootFolder.ServerRelativeUrl
       return {
         id: item.Id,
         baseTemplate: item.BaseTemplate,

@@ -77,6 +77,21 @@ import { SpContentTypeSelect } from 'spfx-boost-ui';
 />
 ```
 
+### Filter
+
+
+![SpContentTypeSelect: Filter](../../images/selects/spcontenttypeselect/filter.png)
+
+```tsx
+<SpContentTypeSelect
+  listId={'a1b2c3d4-0001-4000-8000-000000000001'}
+  filter="Sealed eq false"
+  select={['Description']}
+  customFilter={(item) => !!item.Description?.includes('project')}
+  placeholder="Select a content type"
+/>
+```
+
 ## Props
 
 | Name | Type | Default | Description |
@@ -105,7 +120,8 @@ import { SpContentTypeSelect } from 'spfx-boost-ui';
 | `defaultOpen` | `boolean` |  | Listbox open state, uncontrolled |
 | `onOpenChange` | `OpenChangeHandler` |  |  |
 | `listId` | `string` |  | Content types of this list. If not set, the content types of the current web are loaded |
-| `contentTypeFilter` | `string` | `'Sealed eq false'` | OData filter |
-| `contentTypeSelect` | `string` |  | OData select |
+| `select` | `string[]` |  | Additional select properties. 'StringId', 'Name' are always fetched |
+| `filter` | `string` |  | OData filter, e.g. 'Sealed eq false' to leave out sealed content types like Folder |
+| `customFilter` | `(item: SpContentTypeInfo) => boolean` |  | Custom filter function on the raw content type info: `IContentTypeInfo` of PnPjs (add the properties it reads to `select`) |
 
 `*` required. Fluent UI v9 props of the underlying component are passed through.

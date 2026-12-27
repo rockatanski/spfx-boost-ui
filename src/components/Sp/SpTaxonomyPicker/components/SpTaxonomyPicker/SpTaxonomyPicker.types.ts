@@ -65,7 +65,7 @@ export type SpTaxonomyPickerState = ComponentState<SpTaxonomyPickerSlots> & SpTa
 
 export type TermInfo = {
   childrenCount: number;
-  descriptions: any; // eslint-disable-line @typescript-eslint/no-explicit-any
+  descriptions: { description: string, languageTag: string }[];
   id: string;
   isAvailableForTagging: { setId: string, isAvailable: boolean }[];
   isDeprecated: boolean;

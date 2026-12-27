@@ -19,3 +19,4 @@ export const MultiSelect: Story = { args: { ...base, multiselect: true, placehol
 export const Sizes: Story = { render: () => <Variants items={SIZES.map((size) => ({ label: size, node: <SpColumnSelect {...base} size={size} placeholder="Select a column" /> }))} /> };
 export const Disabled: Story = { args: { ...base, disabled: true, placeholder: 'Select a column' } };
 export const Open: Story = { args: { ...base, multiselect: true, placeholder: 'Select columns' }, play: clickFirst('input') as any, parameters: { docs: { story: { height: '360px' } } } };
+export const Filter: Story = { render: () => <SpColumnSelect listId={LIST_ID} filter="Hidden eq false" select={['Choices']} customFilter={(item) => !!item.Choices?.length} placeholder="Select a choice column" />, play: clickFirst('input') as any, parameters: { docs: { story: { height: '240px' } } } };

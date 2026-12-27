@@ -1,3 +1,5 @@
+import type { IFolderInfo } from '@pnp/sp/folders'
+import type { IListInfo } from '@pnp/sp/lists'
 import type { Combobox, ComponentState, Slot } from '@fluentui/react-components'
 import { SpSelectProps } from '../../../SpPickers/utils/useSpSelect'
 
@@ -8,6 +10,17 @@ export type ListSelectOption = {
   /** Url of the list, relative to the web */
   url?: string;
   hidden?: boolean;
+}
+
+/**
+ * Raw list info of the SharePoint REST API, as passed to `customFilter`.
+ * Only the properties that are always fetched are always set, all others need to be in `select`.
+ */
+export type SpListInfo = Pick<IListInfo, 'Id' | 'Title' | 'BaseTemplate' | 'Hidden'> & Partial<Omit<IListInfo, 'BaseType' | 'RootFolder'>> & {
+  /** 0 = list, 1 = document library */
+  BaseType: number;
+  RootFolder: Pick<IFolderInfo, 'ServerRelativeUrl'> & Partial<IFolderInfo>;
+  ParentWeb: { ServerRelativeUrl: string };
 }
 
 export type SpListSelectSlots = {
@@ -23,8 +36,8 @@ export type SpListSelectProps = SpSelectProps<ListSelectOption> & {
   select?: string[];
   /** OData filter */
   filter?: string;
-  /** Custom filter function on the raw list info */
-  customFilter?: (item: any) => boolean; // eslint-disable-line @typescript-eslint/no-explicit-any
+  /** Custom filter function on the raw list info: `IListInfo` of PnPjs (add the properties it reads to `select`) */
+  customFilter?: (item: SpListInfo) => boolean;
 }
 
 export type SpListSelectState = ComponentState<SpListSelectSlots> & {

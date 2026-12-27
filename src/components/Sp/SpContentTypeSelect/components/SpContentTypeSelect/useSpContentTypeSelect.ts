@@ -10,27 +10,27 @@ import '@pnp/sp/content-types/list'
 import { useSpComponentContext } from '@/services'
 
 import { useSpSelect } from '../../../SpPickers/utils/useSpSelect'
-import { ContentTypeSelectOption, SpContentTypeSelectProps, SpContentTypeSelectState } from './SpContentTypeSelect.types'
+import { ContentTypeSelectOption, SpContentTypeInfo, SpContentTypeSelectProps, SpContentTypeSelectState } from './SpContentTypeSelect.types'
 import boostUiStrings from 'BoostUiStrings'
 
 /**
  * Create the state required to render SpContentTypeSelect.
  */
 export const useSpContentTypeSelect = (props: SpContentTypeSelectProps, ref: React.Ref<HTMLInputElement>): SpContentTypeSelectState => {
-  const { listId, contentTypeFilter, contentTypeSelect, ...selectProps } = props
+  const { listId, select = [], filter, customFilter, ...selectProps } = props
   const spContext = useSpComponentContext(props)
 
   const load = async (): Promise<ContentTypeSelectOption[]> => {
     const web = spfi(spContext.web.url).using(SPFx(spContext.context)).web
     const contentTypes = listId ? web.lists.getById(listId).contentTypes : web.contentTypes
-    const result = await contentTypes.filter(contentTypeFilter || 'Sealed eq false').select(contentTypeSelect ?? '*')()
-    return result.map(item => ({ id: item.StringId, title: item.Name }))
+    const result = await contentTypes.select('StringId', 'Name', ...select).filter(filter || '')<SpContentTypeInfo[]>()
+    return (customFilter ? result.filter(customFilter) : result).map(item => ({ id: item.StringId, title: item.Name }))
   }
 
   const { root, options } = useSpSelect(
     { placeholder: boostUiStrings.SpContentTypeSelect.placeholder, ...selectProps },
     ref,
-    { enabled: !!spContext?.web?.url, load, reloadKey: [spContext?.web?.url, listId, contentTypeFilter, contentTypeSelect].join('|') }
+    { enabled: !!spContext?.web?.url, load, reloadKey: [spContext?.web?.url, listId, filter, select.join()].join('|') }
   )
 
   return {
