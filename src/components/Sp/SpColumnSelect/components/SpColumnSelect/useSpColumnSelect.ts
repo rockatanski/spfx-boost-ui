@@ -10,7 +10,7 @@ import '@pnp/sp/views'
 
 import { useSpSelect } from '../../../SpPickers/utils/useSpSelect'
 import { SpFieldNameMapping } from '../../utils/SpFieldNameMapping'
-import { ColumnSelectOption, SpColumnSelectProps, SpColumnSelectState } from './SpColumnSelect.types'
+import { ColumnSelectOption, SpColumnInfo, SpColumnSelectProps, SpColumnSelectState } from './SpColumnSelect.types'
 
 /**
  * Create the state required to render SpColumnSelect.
@@ -29,7 +29,7 @@ export const useSpColumnSelect = (props: SpColumnSelectProps, ref: React.Ref<HTM
       viewFields = view.Items.map(item => SpFieldNameMapping[item] ?? item)
     }
 
-    const fields = await list.fields.select('Id', 'Title', 'InternalName', 'TypeAsString', ...select).filter(filter || '')()
+    const fields = await list.fields.select('Id', 'Title', 'InternalName', 'TypeAsString', ...select).filter(filter || '')<SpColumnInfo[]>()
     const inView = viewFields ? fields.filter(item => viewFields.indexOf(item.InternalName) >= 0) : fields
 
     return (customFilter ? inView.filter(customFilter) : inView).map(item => ({

@@ -124,6 +124,6 @@ import { SpListSelect } from 'spfx-boost-ui';
 | `onOpenChange` | `OpenChangeHandler` |  |  |
 | `select` | `string[]` |  | Additional select properties. 'Id', 'Title', 'RootFolder/ServerRelativeUrl', 'ParentWeb/ServerRelativeUrl', 'BaseTemplate', 'BaseType', 'Hidden' are always fetched |
 | `filter` | `string` |  | OData filter |
-| `customFilter` | `(item: any) => boolean` |  | Custom filter function on the raw list info |
+| `customFilter` | `(item: SpListInfo) => boolean` |  | Custom filter function on the raw list info: `IListInfo` of PnPjs (add the properties it reads to `select`) |
 
 `*` required. Fluent UI v9 props of the underlying component are passed through.

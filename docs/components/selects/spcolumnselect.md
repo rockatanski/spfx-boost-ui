@@ -86,6 +86,21 @@ import { SpColumnSelect } from 'spfx-boost-ui';
 />
 ```
 
+### Filter
+
+
+![SpColumnSelect: Filter](../../images/selects/spcolumnselect/filter.png)
+
+```tsx
+<SpColumnSelect
+  listId={'a1b2c3d4-0001-4000-8000-000000000001'}
+  filter="Hidden eq false"
+  select={['Choices']}
+  customFilter={(item) => !!item.Choices?.length}
+  placeholder="Select a choice column"
+/>
+```
+
 ## Props
 
 | Name | Type | Default | Description |
@@ -117,6 +132,6 @@ import { SpColumnSelect } from 'spfx-boost-ui';
 | `viewId` | `string` |  | Only columns of this view |
 | `select` | `string[]` |  | Additional select properties. 'Id', 'Title', 'InternalName', 'TypeAsString' are always fetched |
 | `filter` | `string` |  | OData filter |
-| `customFilter` | `(item: any) => boolean` |  | Custom filter function on the raw field info |
+| `customFilter` | `(item: SpColumnInfo) => boolean` |  | Custom filter function on the raw field info: `IFieldInfo` of PnPjs plus the properties of single column types, e.g. LookupList, TermSetId (add them to `select`) |
 
 `*` required. Fluent UI v9 props of the underlying component are passed through.

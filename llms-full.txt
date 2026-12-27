@@ -4668,6 +4668,18 @@ import { SpColumnSelect } from 'spfx-boost-ui';
 />
 ```
 
+### Filter
+
+```tsx
+<SpColumnSelect
+  listId={'a1b2c3d4-0001-4000-8000-000000000001'}
+  filter="Hidden eq false"
+  select={['Choices']}
+  customFilter={(item) => !!item.Choices?.length}
+  placeholder="Select a choice column"
+/>
+```
+
 ## Props
 
 | Name | Type | Default | Description |
@@ -4699,7 +4711,7 @@ import { SpColumnSelect } from 'spfx-boost-ui';
 | `viewId` | `string` |  | Only columns of this view |
 | `select` | `string[]` |  | Additional select properties. 'Id', 'Title', 'InternalName', 'TypeAsString' are always fetched |
 | `filter` | `string` |  | OData filter |
-| `customFilter` | `(item: any) => boolean` |  | Custom filter function on the raw field info |
+| `customFilter` | `(item: SpColumnInfo) => boolean` |  | Custom filter function on the raw field info: `IFieldInfo` of PnPjs plus the properties of single column types, e.g. LookupList, TermSetId (add them to `select`) |
 
 `*` required. Fluent UI v9 props of the underlying component are passed through.
 
@@ -4771,6 +4783,18 @@ import { SpContentTypeSelect } from 'spfx-boost-ui';
 />
 ```
 
+### Filter
+
+```tsx
+<SpContentTypeSelect
+  listId={'a1b2c3d4-0001-4000-8000-000000000001'}
+  filter="Sealed eq false"
+  select={['Description']}
+  customFilter={(item) => !!item.Description?.includes('project')}
+  placeholder="Select a content type"
+/>
+```
+
 ## Props
 
 | Name | Type | Default | Description |
@@ -4799,8 +4823,9 @@ import { SpContentTypeSelect } from 'spfx-boost-ui';
 | `defaultOpen` | `boolean` |  | Listbox open state, uncontrolled |
 | `onOpenChange` | `OpenChangeHandler` |  |  |
 | `listId` | `string` |  | Content types of this list. If not set, the content types of the current web are loaded |
-| `contentTypeFilter` | `string` | `'Sealed eq false'` | OData filter |
-| `contentTypeSelect` | `string` |  | OData select |
+| `select` | `string[]` |  | Additional select properties. 'StringId', 'Name' are always fetched |
+| `filter` | `string` |  | OData filter, e.g. 'Sealed eq false' to leave out sealed content types like Folder |
+| `customFilter` | `(item: SpContentTypeInfo) => boolean` |  | Custom filter function on the raw content type info: `IContentTypeInfo` of PnPjs (add the properties it reads to `select`) |
 
 `*` required. Fluent UI v9 props of the underlying component are passed through.
 
@@ -4913,7 +4938,7 @@ import { SpListSelect } from 'spfx-boost-ui';
 | `onOpenChange` | `OpenChangeHandler` |  |  |
 | `select` | `string[]` |  | Additional select properties. 'Id', 'Title', 'RootFolder/ServerRelativeUrl', 'ParentWeb/ServerRelativeUrl', 'BaseTemplate', 'BaseType', 'Hidden' are always fetched |
 | `filter` | `string` |  | OData filter |
-| `customFilter` | `(item: any) => boolean` |  | Custom filter function on the raw list info |
+| `customFilter` | `(item: SpListInfo) => boolean` |  | Custom filter function on the raw list info: `IListInfo` of PnPjs (add the properties it reads to `select`) |
 
 `*` required. Fluent UI v9 props of the underlying component are passed through.
 
